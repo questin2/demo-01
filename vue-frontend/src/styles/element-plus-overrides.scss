@@ -1,0 +1,362 @@
+@use './variables.scss';
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 14px;
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  background-color: var(--color-bg-page);
+  color: var(--color-text-primary);
+  line-height: 1.6;
+}
+
+#app {
+  width: 100%;
+  min-height: 100vh;
+}
+
+:deep(.el-card) {
+  border: none;
+  border-radius: var(--radius-lg);
+  box-shadow: var(--color-shadow);
+  background: var(--color-bg-surface);
+  transition: box-shadow var(--transition-normal);
+}
+
+:deep(.el-card:hover) {
+  box-shadow: var(--color-shadow-hover);
+}
+
+:deep(.el-card__header) {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg) var(--spacing-lg) var(--spacing-md);
+  margin-bottom: 0;
+}
+
+:deep(.el-card__body) {
+  padding: var(--spacing-lg);
+}
+
+:deep(.el-button) {
+  border-radius: var(--radius-sm);
+  font-weight: var(--font-weight-medium);
+  transition: all var(--transition-fast);
+  box-shadow: none;
+  border-width: 1px;
+  padding: 8px 16px;
+  height: 36px;
+  line-height: 1.4;
+}
+
+:deep(.el-button--primary) {
+  background-color: var(--color-accent);
+  border-color: var(--color-accent);
+  color: #ffffff;
+}
+
+:deep(.el-button--primary:hover),
+:deep(.el-button--primary:focus) {
+  background-color: var(--color-accent-dark);
+  border-color: var(--color-accent-dark);
+  box-shadow: 0 4px 12px rgba(13, 148, 136, 0.2);
+}
+
+:deep(.el-button--primary:active) {
+  background-color: #0d6f66;
+  border-color: #0d6f66;
+}
+
+:deep(.el-button--primary.is-loading) {
+  opacity: 0.7;
+}
+
+:deep(.el-button--default) {
+  background-color: var(--color-bg-surface);
+  border-color: var(--color-border);
+  color: var(--color-text-secondary);
+}
+
+:deep(.el-button--default:hover) {
+  background-color: var(--color-bg-hover);
+  border-color: var(--color-border-dark);
+}
+
+:deep(.el-button--default:active) {
+  background-color: var(--color-bg-active);
+}
+
+:deep(.el-button--text) {
+  color: var(--color-accent);
+  border: none;
+  background: transparent;
+  padding: 6px 12px;
+}
+
+:deep(.el-button--text:hover) {
+  color: var(--color-accent-dark);
+  background: rgba(13, 148, 136, 0.08);
+}
+
+:deep(.el-button--text--danger) {
+  color: var(--color-danger);
+}
+
+:deep(.el-button--text--danger:hover) {
+  color: #dc2626;
+  background: rgba(239, 68, 68, 0.08);
+}
+
+:deep(.el-button--small) {
+  padding: 4px 12px;
+  height: 28px;
+  font-size: var(--font-size-sm);
+}
+
+:deep(.el-upload-dragger) {
+  border: 2px dashed var(--color-border);
+  border-radius: var(--radius-md);
+  background-color: var(--color-bg-surface);
+  transition: all var(--transition-normal);
+  padding: var(--spacing-xl);
+}
+
+:deep(.el-upload-dragger:hover) {
+  border-color: var(--color-accent);
+  background-color: rgba(13, 148, 136, 0.04);
+}
+
+:deep(.el-upload-dragger.is-dragover) {
+  border-color: var(--color-accent);
+  background-color: rgba(13, 148, 136, 0.08);
+}
+
+:deep(.el-upload__text) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+}
+
+:deep(.el-upload__icon) {
+  color: var(--color-text-muted);
+  margin-bottom: var(--spacing-md);
+}
+
+:deep(.el-tabs__nav-wrap::after) {
+  display: none;
+}
+
+:deep(.el-tabs__item) {
+  color: var(--color-text-secondary);
+  font-size: var(--font-size-base);
+  font-weight: var(--font-weight-medium);
+  padding: var(--spacing-md) var(--spacing-lg);
+  margin-right: 0;
+  position: relative;
+  transition: color var(--transition-fast);
+}
+
+:deep(.el-tabs__item:hover) {
+  color: var(--color-text-primary);
+}
+
+:deep(.el-tabs__item.is-active) {
+  color: var(--color-accent);
+}
+
+:deep(.el-tabs__active-bar) {
+  background-color: var(--color-accent);
+  height: 2px;
+  border-radius: 1px;
+}
+
+:deep(.el-table) {
+  border: none;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+}
+
+:deep(.el-table__header-wrapper) {
+  background: transparent;
+}
+
+:deep(.el-table th) {
+  background-color: transparent;
+  color: var(--color-text-muted);
+  font-weight: var(--font-weight-medium);
+  font-size: var(--font-size-sm);
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+:deep(.el-table td) {
+  padding: var(--spacing-md) var(--spacing-lg);
+  border-bottom: 1px solid var(--color-border-light);
+  color: var(--color-text-primary);
+  font-size: var(--font-size-base);
+}
+
+:deep(.el-table tr:hover > td) {
+  background-color: rgba(13, 148, 136, 0.03);
+}
+
+:deep(.el-table--striped .el-table__body tr.el-table__row--striped td) {
+  background-color: rgba(15, 23, 42, 0.02);
+}
+
+:deep(.el-input__wrapper) {
+  border-radius: var(--radius-sm);
+  border-color: var(--color-border);
+  background-color: var(--color-bg-surface);
+  box-shadow: none;
+  transition: all var(--transition-fast);
+}
+
+:deep(.el-input__wrapper:hover) {
+  border-color: var(--color-border-dark);
+}
+
+:deep(.el-input__wrapper.is-focus) {
+  box-shadow: 0 0 0 2px rgba(13, 148, 136, 0.1);
+  border-color: var(--color-accent);
+}
+
+:deep(.el-input__inner) {
+  font-size: var(--font-size-base);
+  color: var(--color-text-primary);
+}
+
+:deep(.el-select .el-input__wrapper) {
+  border-radius: var(--radius-sm);
+}
+
+:deep(.el-pagination.is-background .btn-prev),
+:deep(.el-pagination.is-background .btn-next),
+:deep(.el-pagination.is-background .el-pager li) {
+  border-radius: var(--radius-sm);
+}
+
+:deep(.el-pagination.is-background .el-pager li.is-active) {
+  background-color: var(--color-accent);
+}
+
+:deep(.el-tag) {
+  border-radius: var(--radius-sm);
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-medium);
+  padding: 2px 8px;
+}
+
+:deep(.el-tag--danger) {
+  background-color: rgba(239, 68, 68, 0.08);
+  color: var(--color-danger);
+  border-color: rgba(239, 68, 68, 0.15);
+}
+
+:deep(.el-tag--success) {
+  background-color: rgba(16, 185, 129, 0.08);
+  color: var(--color-success);
+  border-color: rgba(16, 185, 129, 0.15);
+}
+
+:deep(.el-tag--warning) {
+  background-color: rgba(245, 158, 11, 0.08);
+  color: var(--color-warning);
+  border-color: rgba(245, 158, 11, 0.15);
+}
+
+:deep(.el-empty) {
+  color: var(--color-text-muted);
+}
+
+:deep(.el-empty__description) {
+  color: var(--color-text-muted);
+  font-size: var(--font-size-sm);
+}
+
+:deep(.el-skeleton__item) {
+  background-color: #f3f4f6;
+  border-radius: var(--radius-sm);
+}
+
+:deep(.el-progress-bar__outer) {
+  background-color: var(--color-border-light);
+  border-radius: var(--radius-sm);
+  height: 6px;
+}
+
+:deep(.el-progress-bar__inner) {
+  background-color: var(--color-accent);
+  border-radius: var(--radius-sm);
+}
+
+:deep(.el-dialog) {
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+}
+
+:deep(.el-dialog__header) {
+  border-bottom: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-surface);
+}
+
+:deep(.el-dialog__title) {
+  font-size: var(--font-size-lg);
+  font-weight: var(--font-weight-semibold);
+  color: var(--color-text-primary);
+}
+
+:deep(.el-dialog__body) {
+  padding: var(--spacing-lg);
+}
+
+:deep(.el-dialog__footer) {
+  border-top: 1px solid var(--color-border-light);
+  padding: var(--spacing-lg);
+  background-color: var(--color-bg-surface);
+}
+
+:deep(.el-message-box) {
+  border-radius: var(--radius-lg);
+}
+
+:deep(.el-message-box__header) {
+  border-bottom: 1px solid var(--color-border-light);
+}
+
+:deep(.el-form-item__label) {
+  font-size: var(--font-size-base);
+  color: var(--color-text-secondary);
+  font-weight: var(--font-weight-medium);
+}
+
+:deep(.el-form-item__error) {
+  font-size: var(--font-size-xs);
+  color: var(--color-danger);
+}
+
+:deep(.el-loading-mask) {
+  background-color: rgba(255, 255, 255, 0.8);
+}
+
+:deep(.el-loading-spinner) {
+  color: var(--color-accent);
+}
+
+:deep(.el-notification) {
+  border-radius: var(--radius-md);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.15);
+}
+
+:deep(.el-message) {
+  border-radius: var(--radius-md);
+}

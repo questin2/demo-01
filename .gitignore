@@ -1,0 +1,53 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Environment variables (contains secrets)
+.env
+.env.local
+.env.*.local
+
+# IDE
+.idea/
+.vscode/
+.claude/
+*.swp
+*.swo
+*.iml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Frontend
+node_modules/
+dist/
+*.log
+
+# Spring Boot
+spring-boot-backend/target/
+target/
+
+# API keys and secrets
+config/llm_config.json
+
+# Model outputs and training results
+outputs/
+
+# Dataset images (large binary data)
+数据集/
+*.zip
+
+# Trae internal files
+.trae/
+
+# 训练日志
+logs/
+.workbuddy/
