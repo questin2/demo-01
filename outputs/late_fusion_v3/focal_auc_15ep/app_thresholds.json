@@ -1,0 +1,10 @@
+{
+  "cardiomegaly": 0.27,
+  "effusion": 0.30,
+  "pneumonia": 0.25,
+  "pneumothorax": 0.26,
+  "nodule": 0.26,
+  "edema": 0.22,
+  "atelectasis": 0.25,
+  "no_finding": 0.38
+}

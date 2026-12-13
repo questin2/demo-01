@@ -1,0 +1,46 @@
+{
+  "note": "论文4.1节最终数据。初版=文本通路不可达（实际为影像单模态）；修正版=文本可达。",
+  "validation_macro_auc": {
+    "early_initial": 0.7791,
+    "late_initial": 0.8348,
+    "early_fixed": 0.9949,
+    "late_fixed": 0.9957,
+    "text_only_tfidf": 0.9847
+  },
+  "test_macro_auc": {
+    "early_initial": null,
+    "late_initial": 0.8319,
+    "early_fixed": 0.9905,
+    "late_fixed": 0.9943
+  },
+  "test_macro_f1": {
+    "early_initial": null,
+    "late_initial": 0.1503,
+    "early_fixed": 0.8831,
+    "late_fixed": 0.8143
+  },
+  "test_micro_f1": {
+    "early_fixed": 0.9671,
+    "late_fixed": 0.9597
+  },
+  "deltas": {
+    "within_strategy_text_fix_val": {
+      "early": 21.58,
+      "late": 16.09
+    },
+    "between_strategy_initial_val": 5.57,
+    "between_strategy_fixed_val": 0.08,
+    "between_strategy_fixed_test": 0.38
+  },
+  "checkpoints": {
+    "early_fixed_best_epoch": 7,
+    "late_fixed_best_epoch": 3,
+    "late_fixed_epochs_completed": 5,
+    "late_fixed_note": "第5轮验证评估因DataLoader死锁中断；最佳为第3轮"
+  },
+  "artifacts": [
+    "outputs/early_fusion_v4/focal_auc_15ep/",
+    "outputs/late_fusion_v4/focal_auc_15ep/",
+    "outputs/leakage_analysis/"
+  ]
+}

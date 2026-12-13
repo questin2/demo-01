@@ -1,0 +1,663 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>项目实例优化对齐报告 - 论文与代码一致性校验</title>
+    <style>
+        :root {
+            --bg: #fafbfc;
+            --surface: #ffffff;
+            --border: #e5e7eb;
+            --border-light: #f3f4f6;
+            --text-primary: #111827;
+            --text-secondary: #4b5563;
+            --text-muted: #9ca3af;
+            --accent: #0d9488;
+            --accent-light: #ccfbf1;
+            --danger: #dc2626;
+            --danger-light: #fee2e2;
+            --warning: #d97706;
+            --warning-light: #fef3c7;
+            --success: #10b981;
+            --success-light: #d1fae5;
+            --code-bg: #f8fafc;
+            --code-border: #e2e8f0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", sans-serif;
+            background: var(--bg);
+            color: var(--text-primary);
+            line-height: 1.7;
+            font-size: 15px;
+        }
+
+        .container {
+            max-width: 960px;
+            margin: 0 auto;
+            padding: 48px 32px;
+        }
+
+        .header {
+            margin-bottom: 48px;
+            padding-bottom: 32px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .header h1 {
+            font-size: 28px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+        }
+
+        .header .subtitle {
+            font-size: 15px;
+            color: var(--text-muted);
+        }
+
+        .header .meta {
+            display: flex;
+            gap: 24px;
+            margin-top: 16px;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .summary-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+            margin-bottom: 48px;
+        }
+
+        .summary-card {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 24px;
+            text-align: center;
+        }
+
+        .summary-card .number {
+            font-size: 32px;
+            font-weight: 700;
+            font-family: "SF Mono", "Fira Code", monospace;
+            color: var(--accent);
+        }
+
+        .summary-card .label {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .section {
+            margin-bottom: 40px;
+        }
+
+        .section-title {
+            font-size: 20px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 16px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .section-title .badge {
+            font-size: 12px;
+            font-weight: 500;
+            padding: 2px 10px;
+            border-radius: 999px;
+            background: var(--accent-light);
+            color: var(--accent);
+        }
+
+        .change-item {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+            margin-bottom: 12px;
+            transition: box-shadow 0.2s;
+        }
+
+        .change-item:hover {
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .change-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 12px;
+        }
+
+        .change-title {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .change-tags {
+            display: flex;
+            gap: 6px;
+        }
+
+        .tag {
+            font-size: 11px;
+            font-weight: 500;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+
+        .tag.backend { background: #dbeafe; color: #2563eb; }
+        .tag.frontend { background: #fce7f3; color: #db2777; }
+        .tag.config { background: #f3e8ff; color: #9333ea; }
+        .tag.doc { background: #fef3c7; color: #d97706; }
+        .tag.critical { background: var(--danger-light); color: var(--danger); }
+        .tag.alignment { background: var(--success-light); color: var(--success); }
+
+        .change-body {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .change-body p {
+            margin-bottom: 8px;
+        }
+
+        .code-block {
+            background: var(--code-bg);
+            border: 1px solid var(--code-border);
+            border-radius: 6px;
+            padding: 12px 16px;
+            margin: 8px 0;
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+            font-size: 13px;
+            color: var(--text-primary);
+            overflow-x: auto;
+            line-height: 1.5;
+        }
+
+        .code-block .comment {
+            color: var(--text-muted);
+        }
+
+        .diff {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            margin: 8px 0;
+        }
+
+        .diff-line {
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+            font-size: 13px;
+            padding: 2px 12px;
+            border-radius: 3px;
+        }
+
+        .diff-line.removed {
+            background: #fef2f2;
+            color: #991b1b;
+        }
+
+        .diff-line.added {
+            background: #f0fdf4;
+            color: #166534;
+        }
+
+        .diff-line::before {
+            content: attr(data-prefix);
+            display: inline-block;
+            width: 20px;
+            font-weight: 700;
+        }
+
+        .file-path {
+            font-family: "SF Mono", "Fira Code", "Consolas", monospace;
+            font-size: 13px;
+            color: var(--accent);
+            background: var(--accent-light);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+            margin-bottom: 8px;
+        }
+
+        .check-list {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: 10px;
+            padding: 20px 24px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .check-item:last-child {
+            border-bottom: none;
+        }
+
+        .check-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+
+        .check-icon.pass {
+            background: var(--success-light);
+            color: var(--success);
+        }
+
+        .check-icon.warn {
+            background: var(--warning-light);
+            color: var(--warning);
+        }
+
+        .check-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .check-text strong {
+            color: var(--text-primary);
+        }
+
+        .footer {
+            margin-top: 48px;
+            padding-top: 24px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media (max-width: 768px) {
+            .container { padding: 24px 16px; }
+            .summary-grid { grid-template-columns: repeat(2, 1fr); }
+            .header h1 { font-size: 22px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>项目实例优化对齐报告</h1>
+            <p class="subtitle">将代码实现与论文《胸部X光多模态辅助诊断中融合策略的对比研究》进行全面对齐</p>
+            <div class="meta">
+                <span class="meta-item">优化日期：2026-07-27</span>
+                <span class="meta-item">涉及层级：Python后端 / Spring Boot / Vue前端 / 配置文件</span>
+                <span class="meta-item">修改文件数：12</span>
+            </div>
+        </div>
+
+        <div class="summary-grid">
+            <div class="summary-card">
+                <div class="number">12</div>
+                <div class="label">修改文件数</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">18</div>
+                <div class="label">优化项总数</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">4</div>
+                <div class="label">关键对齐修复</div>
+            </div>
+            <div class="summary-card">
+                <div class="number">3</div>
+                <div class="label">新增功能</div>
+            </div>
+        </div>
+
+        <!-- Python后端优化 -->
+        <div class="section">
+            <h2 class="section-title">
+                Python FastAPI 后端
+                <span class="badge">6项修改</span>
+            </h2>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">inference.py: 支持融合策略切换 + 论文方法学引用</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">backend/app/core/inference.py</span></p>
+                    <p>新增模块级文档字符串，引用论文章节号（2.2节图像编码器、2.3节文本编码器、2.4节融合策略、3.1节疾病类别、表15阈值优化）。新增 <code>get_model_info()</code> 函数暴露模型元数据，新增 <code>_get_fusion_description()</code> 根据FUSION_TYPE返回融合策略描述。 <code>predict_with_details()</code> 返回值新增 <code>fusion_type</code> 和 <code>model_info</code> 字段。</p>
+                    <div class="code-block">
+<span class="comment"># 新增：模型元数据函数</span>
+def get_model_info() -> dict:
+    return {
+        "fusion_type": FUSION_TYPE,
+        "fusion_description": _get_fusion_description(),
+        "model_path": MODEL_PATH,
+        "num_labels": len(LABEL_COLS),
+        "label_cols": LABEL_COLS,
+        "image_encoder": "BiomedCLIP ViT-B/16 (frozen)",
+        "text_encoder": "Qwen2.5-1.5B-Instruct + LoRA(r=8)",
+    }</div>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">diagnosis.py: API响应暴露融合策略信息</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">backend/app/api/diagnosis.py</span></p>
+                    <p>DiagnosisResponse 新增 <code>fusion_type</code> 和 <code>model_info</code> 字段。更新接口文档字符串：8类异常改为9类（含infiltration），风险分层描述对齐医学护栏规则，新增融合策略说明。</p>
+                    <div class="diff">
+                        <div class="diff-line removed" data-prefix="-">上传 X 光图像，返回 8 类异常的多标签预测结果。</div>
+                        <div class="diff-line added" data-prefix="+">上传 X 光图像，返回 9 类胸部异常的多标签预测结果。</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">thresholds.py: 修复类别数量注释</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">backend/app/api/thresholds.py</span></p>
+                    <p>校验函数注释从"8类"修正为"9类（含infiltration）"，与config.py中LABEL_COLS的9个类别保持一致。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">model_loader.py: 融合策略动态切换（此前已完成）</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">backend/app/core/model_loader.py</span></p>
+                    <p>根据 FUSION_TYPE 环境变量动态选择 EarlyFusionModel 或 LateFusionModel，日志输出当前融合策略。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">config.py: 9类别阈值对齐论文表15（此前已完成）</span>
+                    <div class="change-tags">
+                        <span class="tag config">配置</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">backend/app/core/config.py</span></p>
+                    <p>DEFAULT_THRESHOLDS 包含9个类别（含infiltration=0.50），阈值值与论文表15一致。注释说明阈值差异源于Bayes决策理论。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">losses.py: FocalAUCLoss实现（此前已完成）</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">files/losses.py</span></p>
+                    <p>实现论文2.4节公式2-16~2-18的Focal Loss + AUC代理损失联合优化策略，配置 w_focal=0.7, w_auc=0.3, gamma=2.0。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spring Boot后端优化 -->
+        <div class="section">
+            <h2 class="section-title">
+                Spring Boot 应用层
+                <span class="badge">3项修改</span>
+            </h2>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">DiagnosisResult.java: 补全缺失字段</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">spring-boot-backend/.../dto/DiagnosisResult.java</span></p>
+                    <p>新增 <code>risk_level</code>、<code>explanation</code>、<code>heatmap</code> 三个字段及对应的getter/setter，使Java DTO能完整反序列化Python后端返回的诊断结果。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">DiagnosisResponse.java: 补全缺失字段</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">spring-boot-backend/.../dto/DiagnosisResponse.java</span></p>
+                    <p>新增 <code>positiveCount</code>、<code>summary</code>、<code>imageQuality</code>、<code>fusionType</code>、<code>modelInfo</code> 五个字段，使用 <code>@JsonProperty</code> 注解确保snake_case序列化。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">DiagnosisService.java: 使用Python后端返回的positive_count</span>
+                    <div class="change-tags">
+                        <span class="tag backend">后端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">spring-boot-backend/.../service/DiagnosisService.java</span></p>
+                    <p>优先使用Python推理后端返回的 <code>positive_count</code>（含阈值逻辑和no_finding互斥规则），仅在缺失时回退到本地计算。修复了原先本地计算未排除no_finding的问题。</p>
+                    <div class="diff">
+                        <div class="diff-line removed" data-prefix="-">int positiveCount = (int) response.getResults().stream()</div>
+                        <div class="diff-line removed" data-prefix="-">    .filter(r -> r.getProbability() >= r.getThreshold())</div>
+                        <div class="diff-line removed" data-prefix="-">    .count();</div>
+                        <div class="diff-line added" data-prefix="+">int positiveCount = response.getPositiveCount() != null</div>
+                        <div class="diff-line added" data-prefix="+">    ? response.getPositiveCount()</div>
+                        <div class="diff-line added" data-prefix="+">    : (int) response.getResults().stream()</div>
+                        <div class="diff-line added" data-prefix="+">        .filter(r -> r.getIsPositive() != null && r.getIsPositive())</div>
+                        <div class="diff-line added" data-prefix="+">        .count();</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- 前端优化 -->
+        <div class="section">
+            <h2 class="section-title">
+                Vue 3 前端
+                <span class="badge">6项修改</span>
+            </h2>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">types/index.ts: 新增ModelInfo接口和响应字段</span>
+                    <div class="change-tags">
+                        <span class="tag frontend">前端</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">vue-frontend/src/types/index.ts</span></p>
+                    <p>新增 <code>ModelInfo</code> 接口定义模型元数据结构。 <code>DiagnosisResponseBody</code> 新增 <code>positive_count</code>、<code>fusion_type</code>、<code>model_info</code> 字段。 <code>ImageQuality</code> 新增 <code>details</code> 可选字段。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">vite.config.ts: 添加/api/model代理规则</span>
+                    <div class="change-tags">
+                        <span class="tag config">配置</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">vue-frontend/vite.config.ts</span></p>
+                    <p>新增 <code>/api/model</code> 代理到 <code>localhost:8000</code>（Python FastAPI），修复模型性能API请求被错误路由到Spring Boot的问题。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">api/model.ts: 补全ModelMetrics类型字段</span>
+                    <div class="change-tags">
+                        <span class="tag frontend">前端</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">vue-frontend/src/api/model.ts</span></p>
+                    <p>ModelMetrics 接口新增 <code>gpu_memory_mb</code> 和 <code>validation_source</code> 字段，与Python后端 model_performance.py 的返回结构一致。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">Overview.vue: 模型对比数据对齐论文表13</span>
+                    <div class="change-tags">
+                        <span class="tag frontend">前端</span>
+                        <span class="tag alignment">对齐</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">vue-frontend/src/components/Overview.vue</span></p>
+                    <p>模型对比数据从虚构的BiomedCLIP/Qwen2.5单模态数据，替换为论文表13/14的实验数据（Early Fusion AUC=0.7791, Late Fusion BCE=0.7926, pos_weight=0.8145, Focal+AUC=0.8319）。更新副标题、特征描述（8种改为9种含肺浸润）、概率校准描述（Platt Scaling改为阈值优化）。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">App.vue: 默认指标对齐论文 + 融合策略状态管理</span>
+                    <div class="change-tags">
+                        <span class="tag frontend">前端</span>
+                        <span class="tag alignment">对齐</span>
+                        <span class="tag critical">关键</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">vue-frontend/src/App.vue</span></p>
+                    <p>默认模型指标更新为论文第四章测试集结果（Macro F1=0.1503, AUC=0.8319, Accuracy=0.9228）。类别指标新增"肺浸润"。新增 <code>positiveCount</code> 和 <code>fusionType</code> 响应式变量，predict函数存储API返回的融合策略信息。页脚模型描述更新为"Late Fusion - Focal+AUC"。</p>
+                </div>
+            </div>
+
+            <div class="change-item">
+                <div class="change-header">
+                    <span class="change-title">README.md: 更新疾病类别和融合策略配置（此前已完成）</span>
+                    <div class="change-tags">
+                        <span class="tag doc">文档</span>
+                        <span class="tag alignment">对齐</span>
+                    </div>
+                </div>
+                <div class="change-body">
+                    <p><span class="file-path">README.md</span></p>
+                    <p>疾病类别表从8类更新为9类（含肺浸润），环境变量表新增 FUSION_TYPE 配置项说明。</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- 一致性校验 -->
+        <div class="section">
+            <h2 class="section-title">
+                论文-代码一致性校验
+                <span class="badge">10项检查</span>
+            </h2>
+
+            <div class="check-list">
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>疾病类别数量：</strong>论文9类（含infiltration）= config.py LABEL_COLS 9个 = 前端labelNames 9个 = README 9行</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>阈值配置：</strong>论文表15的9个类别阈值 = config.py DEFAULT_THRESHOLDS = thresholds API运行时表</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>融合策略支持：</strong>论文2.4节 Early/Late Fusion = models.py 两个模型类 = model_loader.py FUSION_TYPE切换 = inference.py 元数据暴露</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>损失函数：</strong>论文2.4节 Focal+AUC = losses.py FocalAUCLoss类 = get_loss_fn("focal_auc") 工厂函数</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>模型性能指标：</strong>论文表13/14 AUC值 = model_performance.py THESIS_*常量 = 前端Overview.vue对比数据 = App.vue默认指标</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>API响应字段：</strong>Python DiagnosisResponse = Spring Boot DiagnosisResponse.java DTO = 前端 DiagnosisResponseBody TypeScript接口</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>前端代理路由：</strong>/api/diagnosis, /api/chat, /api/thresholds, /api/llm, /api/model, /api/health 均路由到Python FastAPI (8000)</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>医学护栏规则：</strong>概率<50%不提及、50-80%为非特异性表现、>=80%为高风险、正常结果前置、含免责声明</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon pass">&#10003;</div>
+                    <div class="check-text"><strong>Grad-CAM热力图：</strong>论文4.5节可解释性分析 = gradcam_service.py BiomedCLIP ViT最后一层 = diagnosis.py generate_heatmap选项</div>
+                </div>
+                <div class="check-item">
+                    <div class="check-icon warn">!</div>
+                    <div class="check-text"><strong>LLM配置持久化：</strong>config/llm_config.json 持久化已实现，Ollama不需要API Key已正确处理。注意：Ollama /v1 端点用于OpenAI兼容接口，/api/tags 端点需去掉/v1后缀</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <p>本报告由项目优化流程自动生成 | 赣南医科大学2026届毕业论文（设计）</p>
+        </div>
+    </div>
+</body>
+</html>

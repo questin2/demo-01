@@ -1,0 +1,14 @@
+{
+  "source": "application_default",
+  "note": "pneumothorax 使用 0.5 而非验证集最优 0.92，原因见报告讨论：正样本过少导致阈值泛化性差。",
+  "thresholds": {
+    "cardiomegaly": 0.58,
+    "effusion": 0.92,
+    "pneumonia": 0.63,
+    "pneumothorax": 0.50,
+    "nodule": 0.71,
+    "edema": 0.90,
+    "atelectasis": 0.74,
+    "no_finding": 0.50
+  }
+}

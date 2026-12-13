@@ -1,0 +1,159 @@
+{
+  "thresholds_searched_on": "validation",
+  "thresholds": {
+    "cardiomegaly": 0.27,
+    "effusion": 0.3,
+    "pneumonia": 0.25,
+    "pneumothorax": 0.26,
+    "nodule": 0.26,
+    "edema": 0.22,
+    "atelectasis": 0.25,
+    "no_finding": 0.38
+  },
+  "baseline_0.5_test": {
+    "per_class": {
+      "cardiomegaly": {
+        "AUC": 0.8708,
+        "F1": 0.0941,
+        "Accuracy": 0.9244,
+        "Precision": 1.0,
+        "Recall": 0.0494
+      },
+      "effusion": {
+        "AUC": 0.8782,
+        "F1": 0.28,
+        "Accuracy": 0.9646,
+        "Precision": 0.7,
+        "Recall": 0.175
+      },
+      "pneumonia": {
+        "AUC": 0.7695,
+        "F1": 0.0,
+        "Accuracy": 0.8585,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "pneumothorax": {
+        "AUC": 0.9009,
+        "F1": 0.0,
+        "Accuracy": 0.9921,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "nodule": {
+        "AUC": 0.692,
+        "F1": 0.0,
+        "Accuracy": 0.9666,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "edema": {
+        "AUC": 0.9577,
+        "F1": 0.0,
+        "Accuracy": 0.9912,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "atelectasis": {
+        "AUC": 0.7903,
+        "F1": 0.0,
+        "Accuracy": 0.9224,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "no_finding": {
+        "AUC": 0.7992,
+        "F1": 0.8286,
+        "Accuracy": 0.7623,
+        "Precision": 0.8578,
+        "Recall": 0.8014
+      }
+    },
+    "macro_avg": {
+      "AUC": 0.8323,
+      "F1": 0.1503,
+      "Accuracy": 0.9228,
+      "Precision": 0.3197,
+      "Recall": 0.1282
+    },
+    "micro_avg": {
+      "F1": 0.6546,
+      "Accuracy": 0.9228,
+      "Precision": 0.8551,
+      "Recall": 0.5302
+    }
+  },
+  "optimized_threshold_test": {
+    "per_class": {
+      "cardiomegaly": {
+        "AUC": 0.8708,
+        "F1": 0.4444,
+        "Accuracy": 0.8674,
+        "Precision": 0.3333,
+        "Recall": 0.6667
+      },
+      "effusion": {
+        "AUC": 0.8782,
+        "F1": 0.3636,
+        "Accuracy": 0.9381,
+        "Precision": 0.3051,
+        "Recall": 0.45
+      },
+      "pneumonia": {
+        "AUC": 0.7695,
+        "F1": 0.3718,
+        "Accuracy": 0.7809,
+        "Precision": 0.3113,
+        "Recall": 0.4615
+      },
+      "pneumothorax": {
+        "AUC": 0.9009,
+        "F1": 0.0,
+        "Accuracy": 0.9912,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "nodule": {
+        "AUC": 0.692,
+        "F1": 0.05,
+        "Accuracy": 0.9627,
+        "Precision": 0.1667,
+        "Recall": 0.0294
+      },
+      "edema": {
+        "AUC": 0.9577,
+        "F1": 0.16,
+        "Accuracy": 0.9794,
+        "Precision": 0.125,
+        "Recall": 0.2222
+      },
+      "atelectasis": {
+        "AUC": 0.7903,
+        "F1": 0.3128,
+        "Accuracy": 0.836,
+        "Precision": 0.2317,
+        "Recall": 0.481
+      },
+      "no_finding": {
+        "AUC": 0.7992,
+        "F1": 0.8525,
+        "Accuracy": 0.7682,
+        "Precision": 0.7839,
+        "Recall": 0.9342
+      }
+    },
+    "macro_avg": {
+      "AUC": 0.8323,
+      "F1": 0.3194,
+      "Accuracy": 0.8905,
+      "Precision": 0.2821,
+      "Recall": 0.4056
+    },
+    "micro_avg": {
+      "F1": 0.6588,
+      "Accuracy": 0.8905,
+      "Precision": 0.5779,
+      "Recall": 0.766
+    }
+  }
+}

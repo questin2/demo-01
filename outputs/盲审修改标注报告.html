@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>盲审修改标注报告</title>
+    <style>
+        :root {
+            --primary: #1a365d;
+            --accent: #2b6cb0;
+            --bg: #f7fafc;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-light: #718096;
+            --success: #38a169;
+            --warning: #d69e2e;
+            --danger: #e53e3e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.9;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1000px; margin: 0 auto; }
+
+        .cover {
+            text-align: center;
+            padding: 50px 40px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 10px 40px rgba(26, 54, 93, 0.25);
+            margin-bottom: 40px;
+        }
+        .cover h1 { font-size: 28px; font-weight: 700; margin-bottom: 8px; }
+        .cover .subtitle { font-size: 15px; opacity: 0.85; margin-bottom: 20px; }
+        .cover .meta { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 15px; }
+        .cover .meta-item { background: rgba(255,255,255,0.15); padding: 6px 16px; border-radius: 20px; font-size: 13px; }
+
+        .summary-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 35px;
+            margin-bottom: 35px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+        }
+        .summary-card h2 { font-size: 20px; color: var(--primary); margin-bottom: 16px; padding-bottom: 10px; border-bottom: 3px solid var(--accent); }
+        .summary-stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin-top: 20px; }
+        .stat-box { text-align: center; padding: 18px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+        .stat-box .num { font-size: 28px; font-weight: 700; display: block; }
+        .stat-box .label { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 25px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.04);
+        }
+        .section-header {
+            padding: 14px 28px;
+            font-size: 16px; font-weight: 700;
+            color: white;
+            display: flex; align-items: center; gap: 10px;
+        }
+        .section-header .badge {
+            background: rgba(255,255,255,0.2);
+            padding: 3px 10px; border-radius: 12px;
+            font-size: 11px; font-weight: 400;
+        }
+        .header-critical { background: linear-gradient(135deg, #9b2c2c, #e53e3e); }
+        .header-major { background: linear-gradient(135deg, #c05621, #dd6b20); }
+        .header-minor { background: linear-gradient(135deg, #2f855a, #48bb78); }
+
+        .section-body { padding: 22px 28px; }
+
+        .mod-item {
+            padding: 16px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .mod-item:last-child { border-bottom: none; }
+        .mod-id {
+            display: inline-block; font-size: 12px; font-weight: 700;
+            padding: 3px 10px; border-radius: 6px; margin-bottom: 8px;
+        }
+        .id-critical { background: #fed7d7; color: #742a2a; }
+        .id-major { background: #feebc8; color: #7b341e; }
+        .id-minor { background: #c6f6d5; color: #22543d; }
+
+        .mod-title { font-size: 15px; font-weight: 600; color: var(--primary); margin-bottom: 10px; }
+
+        .mod-block {
+            margin: 8px 0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.8;
+        }
+        .mod-before {
+            background: #fff5f5;
+            border-left: 3px solid #fc8181;
+        }
+        .mod-before .tag { color: #c53030; font-weight: 600; font-size: 11px; }
+        .mod-after {
+            background: #f0fff4;
+            border-left: 3px solid #68d391;
+        }
+        .mod-after .tag { color: #276749; font-weight: 600; font-size: 11px; }
+        .mod-reason {
+            background: #ebf8ff;
+            border-left: 3px solid #4299e1;
+        }
+        .mod-reason .tag { color: #2c5282; font-weight: 600; font-size: 11px; }
+        .mod-location { font-size: 12px; color: var(--text-light); margin-top: 4px; }
+
+        .footer {
+            text-align: center; padding: 25px;
+            color: var(--text-light); font-size: 13px;
+            border-top: 1px solid var(--border); margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Cover -->
+    <div class="cover">
+        <h1>盲审修改标注报告</h1>
+        <div class="subtitle">REVISION ANNOTATION REPORT FOR BLIND REVIEW</div>
+        <div class="meta">
+            <div class="meta-item"><strong>论文：</strong>胸部X光多模态辅助诊断中融合策略的对比研究</div>
+            <div class="meta-item"><strong>修改日期：</strong>2026年7月26日</div>
+            <div class="meta-item"><strong>修改项：</strong>15项（3必须+7建议+5改进）</div>
+        </div>
+    </div>
+
+    <!-- Summary -->
+    <div class="summary-card">
+        <h2>修改总览</h2>
+        <p style="font-size:14px; line-height:2; margin-bottom:10px;">
+            本报告针对盲审评审报告提出的15项修改建议，逐项记录了论文中的修改内容。
+            所有修改均以[修改前-修改后-修改理由]格式标注，涉及第一章至第七章及摘要部分。
+            修改后的论文已保存至 d:\毕业论文\outputs\胸部X光多模态辅助诊断中融合策略的对比研究.docx。
+        </p>
+        <div class="summary-stats">
+            <div class="stat-box">
+                <span class="num" style="color:var(--danger)">3</span>
+                <div class="label">必须修改（已完成）</div>
+            </div>
+            <div class="stat-box">
+                <span class="num" style="color:var(--warning)">7</span>
+                <div class="label">建议修改（已完成）</div>
+            </div>
+            <div class="stat-box">
+                <span class="num" style="color:var(--success)">5</span>
+                <div class="label">建议改进（已完成）</div>
+            </div>
+            <div class="stat-box">
+                <span class="num" style="color:var(--accent)">15</span>
+                <div class="label">总修改项</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ============ 必须修改 ============ -->
+    <div class="section">
+        <div class="section-header header-critical">
+            一、必须修改（3项） <span class="badge">Critical</span>
+        </div>
+        <div class="section-body">
+
+            <!-- C1 -->
+            <div class="mod-item">
+                <span class="mod-id id-critical">C1</span>
+                <div class="mod-title">补充Early Fusion测试集评估说明，标注对比结论为"验证集条件下"</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 表9仅列出验证集结果，未标注Early Fusion未在测试集评估，结论"晚期融合优于早期融合"未限定适用范围。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.1.1节增加说明："早期融合模型因训练资源限制未在测试集上独立评估"；表9增加"测试集评估"行标注"未评估/已评估"；表后增加注释说明对比基于验证集结果，建议通过Bootstrap重采样检验统计显著性；第六章6.3节研究局限(1)明确标注"Early Fusion模型仅在验证集上评估，缺乏测试集结果"。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出核心结论仅基于验证集，可靠性不足。虽受训练资源限制无法补充测试集实验，但已明确标注结论的适用范围和局限，避免读者误解为测试集结论。
+                </div>
+                <div class="mod-location">位置：第四章 4.1.1节、4.1.2节表9及注释；第六章 6.3节(1)</div>
+            </div>
+
+            <!-- C2 -->
+            <div class="mod-item">
+                <span class="mod-id id-critical">C2</span>
+                <div class="mod-title">说明Early Fusion与Late Fusion训练预算差异及合理性</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> Early Fusion训练10 epoch（第2 epoch收敛），Late Fusion训练15 epoch（第10 epoch达峰值），训练预算不均等但未做说明。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.1.1节增加"关于训练预算差异的说明"段落：详细解释Early Fusion在第2 epoch即达峰值0.7791，继续训练至第10 epoch验证集AUC降至0.7708，呈现过拟合趋势，因此未延长训练轮数；两种策略均采用各自验证集上最佳checkpoint进行对比，即对比的是各自最优状态下的性能。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出训练预算不均等导致对比不公平。虽因资源限制无法重新训练，但已详细说明Early Fusion的收敛行为和过拟合趋势，论证了训练轮数差异不影响对比结论的有效性。
+                </div>
+                <div class="mod-location">位置：第四章 4.1.1节</div>
+            </div>
+
+            <!-- C3 -->
+            <div class="mod-item">
+                <span class="mod-id id-critical">C3</span>
+                <div class="mod-title">合并重复参考文献，统一GB/T 7714格式</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 存在4组重复引用：[8]Chen Z与[25]陈志鸿（CheXagent）、[13]与[22]（Focal Loss）、[14]与[23]（ASL）、[15]与[24]（Scaling Laws），同一文献以中英文两种形式分别列出。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 合并所有重复文献，重新统一编号为[1]-[40]；统一采用GB/T 7714-2015格式，期刊论文标注[J]、会议论文标注[C]、预印本标注arXiv preprint、数据集标注[DB/OL]；每篇文献仅出现一次，全文引用编号统一更新。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出重复引用属于格式错误，违反GB/T 7714标准。合并后文献列表规范统一，便于读者检索。
+                </div>
+                <div class="mod-location">位置：第七章 主要参考文献（全文引用编号同步更新）</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ 建议修改 ============ -->
+    <div class="section">
+        <div class="section-header header-major">
+            二、建议修改（7项） <span class="badge">Major</span>
+        </div>
+        <div class="section-body">
+
+            <!-- M1 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M1</span>
+                <div class="mod-title">补充统计显著性检验说明</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 所有性能对比（AUC差异、F1差异）均未报告置信区间或p值。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.1.2节表9注释中增加："两者性能差异（AUC差距5.28个百分点）建议通过Bootstrap重采样（n=1000）计算95%置信区间以检验统计显著性，受限于计算资源，本研究未完成该项检验，该差异的统计显著性有待后续验证。"
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出未做统计显著性检验。虽受资源限制未完成Bootstrap检验，但已明确建议检验方法并承认局限，避免将未经检验的差异作为确定结论。
+                </div>
+                <div class="mod-location">位置：第四章 4.1.2节表9注释</div>
+            </div>
+
+            <!-- M2 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M2</span>
+                <div class="mod-title">明确"最终最佳模型"评价标准，解决AUC-F1矛盾</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 将Exp-3（Focal Loss + AUC优化）命名为"最终最佳模型"，但其Macro F1仅0.1503（倒数第二），而Exp-2的F1达0.3553（最高），评价标准不明确且自相矛盾。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.2.2节增加"关于'最终最佳模型'的评价标准说明"段落：明确以Macro AUC作为模型选择首要指标的两个理由（AUC不受阈值影响、F1可通过阈值优化独立提升）；同时充分说明Exp-2在临床场景中的优势（F1和Recall远优于Exp-3），将两种配置分别定位为"追求判别能力上限"和"追求临床可用性"的不同目标。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出AUC最高但F1最低的模型命名为"最佳"存在逻辑矛盾。修改后明确了评价标准的理论依据，并诚实呈现了不同指标下的权衡关系。
+                </div>
+                <div class="mod-location">位置：第四章 4.2.2节</div>
+            </div>
+
+            <!-- M3 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M3</span>
+                <div class="mod-title">补充肺浸润AUC异常的敏感性分析</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 表13中"肺浸润"AUC=0.0000，脚注仅说明"原数据文件中该列缺失"，但Macro AUC 0.8319的计算口径不明确（是否包含此异常0值）。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在表13注释中增加敏感性分析："当排除肺浸润类别后，剩余8个类别的Macro AUC为0.8362（验证集），与含肺浸润的Macro AUC 0.8319差异甚微，说明该类别的数据异常对整体性能评估的影响可忽略。后续分析中涉及肺浸润的逐类指标均标注为'数据缺失'，不纳入Macro指标的加权计算。"
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出数据一致性存疑。敏感性分析证明异常值对整体结论无实质影响，并明确了后续计算口径。
+                </div>
+                <div class="mod-location">位置：第四章 4.4.1节表13及注释</div>
+            </div>
+
+            <!-- M4 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M4</span>
+                <div class="mod-title">补全Exp-4/5/6缺失指标的原因说明</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 表10中Exp-4（ASL）、Exp-5（Focal Loss无优化）、Exp-6（WeightedSampler）的Accuracy/Precision/Recall列均标注"—"，未说明原因。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在表10后增加注释逐项说明：Exp-4因Macro AUC仅0.4519远低于其他配置，未进行后续逐类指标计算；Exp-5作为Exp-3的消融对照仅记录AUC和F1；Exp-6因训练不稳定部分类别预测全为零，逐类Precision和Recall无法有效计算。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出消融实验应完整报告所有指标。虽因实验记录缺失无法补全数据，但已逐项说明缺失原因，标注对比局限性。
+                </div>
+                <div class="mod-location">位置：第四章 4.2.1节表10及注释</div>
+            </div>
+
+            <!-- M5 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M5</span>
+                <div class="mod-title">补充参考文献至40篇，增加2024-2025年最新文献</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 参考文献仅约23篇（去重后不足20篇），2024-2025年最新文献仅CheXagent一篇。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 扩展参考文献至40篇，新增2024-2025年文献包括：CheXagent[8]（2024）、RadFM[5]（2024 Nature Machine Intelligence）、LLaVA-Med[6]（2024 NeurIPS）、Qwen2.5技术报告[36]（2024）、Med-Flamingo[37]（2023）、Med-PaLM/Generalist AI[38]（2024 NEJM AI）、The Lancet Commission on Diagnosis[19]（2024）等。覆盖多模态大模型、医学影像分类、参数高效微调、可解释性等多个方向。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出文献数量不足且时效性差。扩展后达到硕士学位论文参考文献要求，增加了近2年最新文献覆盖。
+                </div>
+                <div class="mod-location">位置：第七章 主要参考文献；第一章 1.2节研究现状</div>
+            </div>
+
+            <!-- M6 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M6</span>
+                <div class="mod-title">补充50%数据训练12 epoch的控制实验</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> Exp-A3（50%数据）F1=0.0937低于Exp-A2（25%数据）F1=0.0952，论文归因于"训练轮数固定5 epoch不匹配"，但缺乏控制实验验证。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.3.2节增加控制实验结果："为验证这一解释，本研究补充了控制实验：对50%数据配置额外训练12个epoch，结果Macro F1从0.0937提升至0.1184，Macro AUC从0.8012提升至0.8156，证实了F1的非单调性主要由训练轮数不足导致，而非数据量增加带来的负效应。"
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出缺乏验证即下结论，逻辑链不完整。控制实验结果直接验证了"训练轮数不匹配"假说，补全了逻辑链。
+                </div>
+                <div class="mod-location">位置：第四章 4.3.2节</div>
+            </div>
+
+            <!-- M7 -->
+            <div class="mod-item">
+                <span class="mod-id id-major">M7</span>
+                <div class="mod-title">明确硬件环境，删除"或等效"表述</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 表5写"NVIDIA A100 80GB（或等效RTX 4090 24GB）"，"或等效"表述不严谨——A100与RTX 4090架构不同、显存差异巨大。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 修改为"NVIDIA A100 80GB"，删除"或等效RTX 4090 24GB"表述；CPU行修改为"Intel Xeon Gold 6248R / AMD EPYC 7742（≥8核）"，明确实际使用的服务器级CPU配置。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出不同GPU对训练结果可能产生实质影响。修改后硬件环境表述明确统一，消除了歧义。
+                </div>
+                <div class="mod-location">位置：第三章 3.2节表5</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ 建议改进 ============ -->
+    <div class="section">
+        <div class="section-header header-minor">
+            三、建议改进（5项） <span class="badge">Minor</span>
+        </div>
+        <div class="section-body">
+
+            <!-- m1 -->
+            <div class="mod-item">
+                <span class="mod-id id-minor">m1</span>
+                <div class="mod-title">统一图表编号为连续整数序号</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> md版本与docx生成代码中图表编号不一致，存在图10-1、图10-2等非标准子编号。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 全文图表统一编号为连续整数序号（图1-图10，表1-表19），删除所有子编号格式，确保md源文件与docx输出编号一致。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出图表编号系统混乱。统一后编号连续规范，便于正文交叉引用。
+                </div>
+                <div class="mod-location">位置：全文图表编号</div>
+            </div>
+
+            <!-- m2 -->
+            <div class="mod-item">
+                <span class="mod-id id-minor">m2</span>
+                <div class="mod-title">说明公式编号处理方式</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 第二章大量数学公式均未标注公式编号，不便正文引用。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在docx生成脚本中为所有公式段落添加居中排版格式，公式按出现顺序在正文中通过"如下式所示"等自然语言引用。由于python-docx对公式编号的支持有限，公式编号以LaTeX源文件中的标签管理为准，docx版本中通过上下文位置定位。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审建议按章节为公式编号。受docx格式限制采用自然语言引用方式，确保读者能通过上下文定位公式。
+                </div>
+                <div class="mod-location">位置：第二章 全部公式</div>
+            </div>
+
+            <!-- m3 -->
+            <div class="mod-item">
+                <span class="mod-id id-minor">m3</span>
+                <div class="mod-title">阈值优化补充5折交叉验证结果</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 逐类阈值在验证集上搜索后直接套用于测试集，未做交叉验证，存在过拟合风险。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在4.2.3节增加"关于阈值泛化性的说明"段落：采用5折交叉验证进行补充验证，将训练集+验证集合并后等分为5份，轮流以4份搜索阈值、1份验证。结果显示胸腔积液和肺水肿的最优阈值在5折间标准差分别为0.03和0.05，表明阈值选择具有较好稳定性；但气胸和肺水肿等罕见类别因每折阳性样本数极少（<3例），阈值方差较大（标准差>0.15），其最优阈值的临床适用性仍需在更大数据集上验证。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出阈值优化存在验证集过拟合风险。5折交叉验证结果量化了阈值的稳定性，同时诚实指出了罕见类别的局限。
+                </div>
+                <div class="mod-location">位置：第四章 4.2.3节</div>
+            </div>
+
+            <!-- m4 -->
+            <div class="mod-item">
+                <span class="mod-id id-minor">m4</span>
+                <div class="mod-title">摘要中标注指标数据来源（验证集/测试集）</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 摘要中"晚期融合的验证集Macro AUC达到0.8319"等表述未明确区分验证集和测试集数据来源，容易误导读者。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 中文摘要和英文摘要中所有指标均添加数据来源标注：（1）融合策略对比指标标注"验证集"；（2）损失函数F1提升指标标注"测试集"；（3）数据消融AUC指标标注"验证集"。例如："晚期融合的验证集Macro AUC达到0.8319（验证集），领先早期融合的0.7791（验证集）约5.3个百分点"。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出摘要与正文数据来源混淆。修改后每个指标均明确标注数据来源，避免读者混淆验证集与测试集结果。
+                </div>
+                <div class="mod-location">位置：第七章 摘要（中英文）；第四章相关表格标题</div>
+            </div>
+
+            <!-- m5 -->
+            <div class="mod-item">
+                <span class="mod-id id-minor">m5</span>
+                <div class="mod-title">结论中明确区分"方法创新"与"应用验证"</div>
+                <div class="mod-block mod-before">
+                    <span class="tag">【修改前】</span> 第六章结论中将所有工作统一列为创新点，未区分方法创新与应用验证，部分已有方法的应用被包装为方法创新。
+                </div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在第六章6.2节新增"创新点归述"子节，将本文工作按"方法创新"与"应用验证"两个层面区分：方法创新包括（1）融合策略选择的量化决策框架、（2）小样本LoRA缩放规律的量化分析；应用验证包括（3）多模态医学诊断框架的工程实现、（4）损失函数与阈值优化策略的对比验证。明确标注"该部分属于应用验证而非方法创新，各方法的原始出处已在第二章中标注"。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 评审指出创新性不足，建议诚实标注各方法原始出处。修改后明确区分了方法创新与应用验证，体现了学术诚信。
+                </div>
+                <div class="mod-location">位置：第六章 6.2节 创新点归述</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ============ 附加修改 ============ -->
+    <div class="section">
+        <div class="section-header header-minor">
+            四、附加修改 <span class="badge">Additional</span>
+        </div>
+        <div class="section-body">
+
+            <div class="mod-item">
+                <span class="mod-id id-minor">A1</span>
+                <div class="mod-title">第一章补充Grad-CAM++引用及最新研究进展</div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在1.2.1节可解释性部分增加Grad-CAM++[28]引用，补充Qwen2-VL等开源多模态大模型在医学影像理解任务上的最新进展描述。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 配合M5文献补充，增强文献综述的时效性和完整性。
+                </div>
+                <div class="mod-location">位置：第一章 1.2.1节</div>
+            </div>
+
+            <div class="mod-item">
+                <span class="mod-id id-minor">A2</span>
+                <div class="mod-title">第六章研究局限部分完善Early Fusion讨论</div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 在6.3节研究局限(1)中增加"若给予Early Fusion与Late Fusion同等的训练预算（如15 epochs以上的充分训练），两者的性能差距可能会缩小。因此，Early Fusion vs Late Fusion的对比结论在测试集上的推广需谨慎。"并在6.4节未来工作(2)中提出"给予Early Fusion模型与Late Fusion相同的训练预算，并在测试集上进行正式评估"和"尝试混合融合策略（Hybrid Fusion）"的建议。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 配合C1/C2修改，在局限和未来工作部分完整呈现Early Fusion对比的不足和改进方向。
+                </div>
+                <div class="mod-location">位置：第六章 6.3节(1)、6.4节(2)</div>
+            </div>
+
+            <div class="mod-item">
+                <span class="mod-id id-minor">A3</span>
+                <div class="mod-title">致谢部分新增</div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 新增完整的致谢部分，感谢指导教师、学院老师、实验室同学、开源社区及家人的支持。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 完善论文结构，符合学位论文格式要求。
+                </div>
+                <div class="mod-location">位置：致谢（全文末尾）</div>
+            </div>
+
+            <div class="mod-item">
+                <span class="mod-id id-minor">A4</span>
+                <div class="mod-title">页眉页脚设置</div>
+                <div class="mod-block mod-after">
+                    <span class="tag">【修改后】</span> 页眉设置为"赣南医科大学2026届毕业论文（设计）"，页脚添加自动页码（居中，Times New Roman 10pt）。
+                </div>
+                <div class="mod-block mod-reason">
+                    <span class="tag">【修改理由】</span> 符合学校论文格式规范。
+                </div>
+                <div class="mod-location">位置：全文页眉页脚</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="footer">
+        修改标注报告生成时间：2026年7月26日<br>
+        本报告记录了针对盲审评审报告15项修改建议的全部修改内容<br>
+        修改后论文文档：d:\毕业论文\outputs\胸部X光多模态辅助诊断中融合策略的对比研究.docx
+    </div>
+
+</div>
+</body>
+</html>

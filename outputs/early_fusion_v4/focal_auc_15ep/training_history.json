@@ -1,0 +1,65 @@
+{
+  "note": "从 logs/early_fusion_v4.log 解析还原；该次运行在第 8 轮开始前被中断，训练脚本未及写出 training_history.json",
+  "config": {
+    "fusion_type": "early",
+    "vis_token_pos": "end",
+    "loss_fn": "focal_auc",
+    "epochs_planned": 15,
+    "epochs_completed": 7,
+    "lr": 0.0002,
+    "batch_size": 4,
+    "grad_accum_steps": 4,
+    "lora_rank": 8
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0634,
+      "epoch_seconds": 613,
+      "val_macro_auc": 0.9449,
+      "val_macro_f1": 0.3137
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0063,
+      "epoch_seconds": 517,
+      "val_macro_auc": 0.9892,
+      "val_macro_f1": 0.7603
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0014,
+      "epoch_seconds": 780,
+      "val_macro_auc": 0.9919,
+      "val_macro_f1": 0.8129
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0003,
+      "epoch_seconds": 510,
+      "val_macro_auc": 0.9946,
+      "val_macro_f1": 0.842
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0001,
+      "epoch_seconds": 470,
+      "val_macro_auc": 0.9947,
+      "val_macro_f1": 0.8487
+    },
+    {
+      "epoch": 6,
+      "train_loss": 0.0,
+      "epoch_seconds": 641,
+      "val_macro_auc": 0.9948,
+      "val_macro_f1": 0.8525
+    },
+    {
+      "epoch": 7,
+      "train_loss": 0.0,
+      "epoch_seconds": 490,
+      "val_macro_auc": 0.9949,
+      "val_macro_f1": 0.8429
+    }
+  ]
+}

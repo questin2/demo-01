@@ -1,0 +1,183 @@
+{
+  "label_counts": {
+    "cardiomegaly": 655,
+    "effusion": 294,
+    "pneumonia": 963,
+    "pneumothorax": 54,
+    "nodule": 239,
+    "edema": 87,
+    "atelectasis": 616,
+    "no_finding": 5519
+  },
+  "cooccurrence": {
+    "cardiomegaly_x_effusion": {
+      "count": 94,
+      "percentage_of_total": 1.26,
+      "conditional_a_given_b": 31.97,
+      "conditional_b_given_a": 14.35
+    },
+    "cardiomegaly_x_pneumonia": {
+      "count": 169,
+      "percentage_of_total": 2.26,
+      "conditional_a_given_b": 17.55,
+      "conditional_b_given_a": 25.8
+    },
+    "cardiomegaly_x_pneumothorax": {
+      "count": 3,
+      "percentage_of_total": 0.04,
+      "conditional_a_given_b": 5.56,
+      "conditional_b_given_a": 0.46
+    },
+    "cardiomegaly_x_nodule": {
+      "count": 15,
+      "percentage_of_total": 0.2,
+      "conditional_a_given_b": 6.28,
+      "conditional_b_given_a": 2.29
+    },
+    "cardiomegaly_x_edema": {
+      "count": 67,
+      "percentage_of_total": 0.9,
+      "conditional_a_given_b": 77.01,
+      "conditional_b_given_a": 10.23
+    },
+    "cardiomegaly_x_atelectasis": {
+      "count": 104,
+      "percentage_of_total": 1.39,
+      "conditional_a_given_b": 16.88,
+      "conditional_b_given_a": 15.88
+    },
+    "effusion_x_pneumonia": {
+      "count": 134,
+      "percentage_of_total": 1.79,
+      "conditional_a_given_b": 13.91,
+      "conditional_b_given_a": 45.58
+    },
+    "effusion_x_pneumothorax": {
+      "count": 16,
+      "percentage_of_total": 0.21,
+      "conditional_a_given_b": 29.63,
+      "conditional_b_given_a": 5.44
+    },
+    "effusion_x_nodule": {
+      "count": 7,
+      "percentage_of_total": 0.09,
+      "conditional_a_given_b": 2.93,
+      "conditional_b_given_a": 2.38
+    },
+    "effusion_x_edema": {
+      "count": 31,
+      "percentage_of_total": 0.42,
+      "conditional_a_given_b": 35.63,
+      "conditional_b_given_a": 10.54
+    },
+    "effusion_x_atelectasis": {
+      "count": 101,
+      "percentage_of_total": 1.35,
+      "conditional_a_given_b": 16.4,
+      "conditional_b_given_a": 34.35
+    },
+    "pneumonia_x_pneumothorax": {
+      "count": 18,
+      "percentage_of_total": 0.24,
+      "conditional_a_given_b": 33.33,
+      "conditional_b_given_a": 1.87
+    },
+    "pneumonia_x_nodule": {
+      "count": 49,
+      "percentage_of_total": 0.66,
+      "conditional_a_given_b": 20.5,
+      "conditional_b_given_a": 5.09
+    },
+    "pneumonia_x_edema": {
+      "count": 49,
+      "percentage_of_total": 0.66,
+      "conditional_a_given_b": 56.32,
+      "conditional_b_given_a": 5.09
+    },
+    "pneumonia_x_atelectasis": {
+      "count": 348,
+      "percentage_of_total": 4.66,
+      "conditional_a_given_b": 56.49,
+      "conditional_b_given_a": 36.14
+    },
+    "pneumothorax_x_nodule": {
+      "count": 0,
+      "percentage_of_total": 0.0,
+      "conditional_a_given_b": 0.0,
+      "conditional_b_given_a": 0.0
+    },
+    "pneumothorax_x_edema": {
+      "count": 0,
+      "percentage_of_total": 0.0,
+      "conditional_a_given_b": 0.0,
+      "conditional_b_given_a": 0.0
+    },
+    "pneumothorax_x_atelectasis": {
+      "count": 22,
+      "percentage_of_total": 0.29,
+      "conditional_a_given_b": 3.57,
+      "conditional_b_given_a": 40.74
+    },
+    "nodule_x_edema": {
+      "count": 2,
+      "percentage_of_total": 0.03,
+      "conditional_a_given_b": 2.3,
+      "conditional_b_given_a": 0.84
+    },
+    "nodule_x_atelectasis": {
+      "count": 12,
+      "percentage_of_total": 0.16,
+      "conditional_a_given_b": 1.95,
+      "conditional_b_given_a": 5.02
+    },
+    "edema_x_atelectasis": {
+      "count": 6,
+      "percentage_of_total": 0.08,
+      "conditional_a_given_b": 0.97,
+      "conditional_b_given_a": 6.9
+    }
+  },
+  "pneumonia_analysis": {
+    "positive_count": 963,
+    "negative_count": 6503,
+    "other_label_cooccurrence": {
+      "cardiomegaly": 169,
+      "effusion": 134,
+      "pneumothorax": 18,
+      "nodule": 49,
+      "edema": 49,
+      "atelectasis": 348
+    }
+  },
+  "suspicious_samples": 462,
+  "keyword_overlaps": [
+    {
+      "label_a": "nodule",
+      "keyword_a": "Lung opacity",
+      "label_b": "pneumonia",
+      "keyword_b": "Opacity",
+      "overlap_type": "substring"
+    },
+    {
+      "label_a": "nodule",
+      "keyword_a": "Lung opacity",
+      "label_b": "pneumonia",
+      "keyword_b": "opacity",
+      "overlap_type": "substring"
+    },
+    {
+      "label_a": "atelectasis",
+      "keyword_a": "Collapse",
+      "label_b": "pneumothorax",
+      "keyword_b": "collapsed lung",
+      "overlap_type": "substring"
+    },
+    {
+      "label_a": "atelectasis",
+      "keyword_a": "collapse",
+      "label_b": "pneumothorax",
+      "keyword_b": "collapsed lung",
+      "overlap_type": "substring"
+    }
+  ]
+}

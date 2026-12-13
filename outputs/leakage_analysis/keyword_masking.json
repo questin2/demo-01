@@ -1,0 +1,44 @@
+{
+  "original": {
+    "cardiomegaly": 0.9901,
+    "effusion": 0.9764,
+    "pneumonia": 0.9801,
+    "infiltration": 0.9996,
+    "pneumothorax": 0.9934,
+    "nodule": 0.9689,
+    "edema": 0.9973,
+    "atelectasis": 0.9865,
+    "no_finding": 0.9698,
+    "macro_auc": 0.9847
+  },
+  "keyword_masked": {
+    "cardiomegaly": 0.9637,
+    "effusion": 0.974,
+    "pneumonia": 0.969,
+    "infiltration": 0.9434,
+    "pneumothorax": 0.9956,
+    "nodule": 0.9436,
+    "edema": 0.9926,
+    "atelectasis": 0.9547,
+    "no_finding": 0.9609,
+    "macro_auc": 0.9664
+  },
+  "masked_keywords": [
+    "cardiomegal",
+    "cardiac",
+    "heart size",
+    "effusion",
+    "pneumoni",
+    "infiltrat",
+    "pneumothorax",
+    "nodul",
+    "edema",
+    "atelectasi",
+    "consolidat",
+    "enlarged",
+    "opacity",
+    "opacities",
+    "vascular congestion",
+    "blunting"
+  ]
+}

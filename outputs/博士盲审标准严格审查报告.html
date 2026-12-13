@@ -1,0 +1,1024 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>博士盲审标准严格审查报告</title>
+    <style>
+        :root {
+            --primary: #1a1a2e;
+            --accent: #16213e;
+            --bg: #f0f0f5;
+            --card-bg: #ffffff;
+            --border: #d0d0e0;
+            --text: #1a1a2e;
+            --text-light: #555570;
+            --danger: #c0392b;
+            --warning: #e67e22;
+            --success: #27ae60;
+            --info: #2980b9;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: "Noto Sans CJK SC", "Microsoft YaHei", "PingFang SC", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 2;
+            padding: 40px 20px;
+        }
+        .container { max-width: 1050px; margin: 0 auto; }
+
+        .cover {
+            text-align: center;
+            padding: 60px 40px;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            border-radius: 16px;
+            color: white;
+            box-shadow: 0 15px 50px rgba(15, 52, 96, 0.3);
+            margin-bottom: 40px;
+        }
+        .cover h1 { font-size: 30px; font-weight: 700; margin-bottom: 10px; letter-spacing: 3px; }
+        .cover .subtitle { font-size: 14px; opacity: 0.7; margin-bottom: 25px; letter-spacing: 1px; }
+        .cover .thesis-title {
+            font-size: 17px; font-weight: 500; margin: 20px 0;
+            padding: 12px 28px; background: rgba(255,255,255,0.1);
+            border-radius: 8px; display: inline-block;
+        }
+        .cover .meta { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; margin-top: 20px; }
+        .cover .meta-item { background: rgba(255,255,255,0.12); padding: 6px 18px; border-radius: 20px; font-size: 12px; }
+
+        .verdict-card {
+            background: var(--card-bg);
+            border-radius: 16px;
+            padding: 40px;
+            margin-bottom: 35px;
+            border: 2px solid var(--border);
+            box-shadow: 0 4px 25px rgba(0,0,0,0.08);
+        }
+        .verdict-card h2 { font-size: 22px; color: var(--primary); margin-bottom: 16px; padding-bottom: 12px; border-bottom: 3px solid var(--danger); }
+        .verdict-text { font-size: 14px; line-height: 2.2; margin-bottom: 15px; }
+        .verdict-label {
+            display: inline-block; font-size: 22px; font-weight: 700;
+            padding: 12px 35px; border-radius: 10px; margin: 12px 0;
+            background: #fdf2f2; color: var(--danger); border: 2px solid var(--danger);
+        }
+        .score-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; margin-top: 25px; }
+        .score-box { text-align: center; padding: 20px; border-radius: 12px; border: 1px solid var(--border); background: var(--bg); }
+        .score-box .score { font-size: 34px; font-weight: 700; display: block; }
+        .score-box .label { font-size: 12px; color: var(--text-light); margin-top: 5px; }
+        .score-box .bar { height: 6px; border-radius: 3px; margin-top: 10px; background: var(--border); overflow: hidden; }
+        .score-box .bar-fill { height: 100%; border-radius: 3px; }
+
+        .stats-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin: 25px 0; }
+        .stat-mini { text-align: center; padding: 15px 8px; border-radius: 10px; border: 1px solid var(--border); }
+        .stat-mini .num { font-size: 26px; font-weight: 700; display: block; }
+        .stat-mini .desc { font-size: 11px; color: var(--text-light); margin-top: 3px; }
+
+        .section {
+            background: var(--card-bg);
+            border-radius: 12px;
+            margin-bottom: 28px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+        }
+        .section-header {
+            padding: 16px 30px;
+            font-size: 17px; font-weight: 700;
+            color: white;
+            display: flex; align-items: center; justify-content: space-between;
+        }
+        .section-header .count {
+            background: rgba(255,255,255,0.2);
+            padding: 4px 14px; border-radius: 14px;
+            font-size: 12px; font-weight: 400;
+        }
+        .header-fatal { background: linear-gradient(135deg, #9b2c2c, #c0392b); }
+        .header-logic { background: linear-gradient(135deg, #1a1a2e, #16213e); }
+        .header-data { background: linear-gradient(135deg, #6c5ce7, #a29bfe); }
+        .header-cite { background: linear-gradient(135deg, #e17055, #fd79a8); }
+        .header-lang { background: linear-gradient(135deg, #00b894, #55efc4); }
+        .header-format { background: linear-gradient(135deg, #fdcb6e, #ffeaa7); color: #2d3436; }
+        .header-structure { background: linear-gradient(135deg, #0984e3, #74b9ff); }
+
+        .section-body { padding: 25px 30px; }
+
+        .issue {
+            padding: 18px 0;
+            border-bottom: 1px solid var(--border);
+        }
+        .issue:last-child { border-bottom: none; }
+        .issue-header {
+            display: flex; align-items: flex-start; gap: 10px;
+            margin-bottom: 10px;
+        }
+        .issue-num {
+            flex-shrink: 0; width: 28px; height: 28px;
+            border-radius: 50%; display: flex; align-items: center;
+            justify-content: center; font-weight: 700; font-size: 13px;
+            color: white;
+        }
+        .num-fatal { background: var(--danger); }
+        .num-logic { background: var(--primary); }
+        .num-data { background: #6c5ce7; }
+        .num-cite { background: #e17055; }
+        .num-lang { background: #00b894; }
+        .num-format { background: #fdcb6e; color: #2d3436; }
+        .num-structure { background: #0984e3; }
+
+        .issue-title { font-size: 15px; font-weight: 600; color: var(--primary); flex: 1; line-height: 1.6; }
+        .issue-level {
+            font-size: 10px; padding: 2px 8px; border-radius: 4px; font-weight: 600;
+            white-space: nowrap;
+        }
+        .level-fatal { background: #fadbd8; color: #c0392b; }
+        .level-serious { background: #fdedec; color: #e74c3c; }
+        .level-major { background: #fef9e7; color: #f39c12; }
+        .level-minor { background: #e8f8f5; color: #1abc9c; }
+
+        .issue-detail {
+            margin: 8px 0;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            line-height: 1.9;
+        }
+        .detail-quote {
+            background: #fafafa;
+            border-left: 3px solid #bdc3c7;
+            color: var(--text-light);
+            font-style: italic;
+        }
+        .detail-problem {
+            background: #fff5f5;
+            border-left: 3px solid #e74c3c;
+        }
+        .detail-problem .label { color: #c0392b; font-weight: 600; font-size: 11px; }
+        .detail-fix {
+            background: #f0fff4;
+            border-left: 3px solid #27ae60;
+        }
+        .detail-fix .label { color: #27ae60; font-weight: 600; font-size: 11px; }
+        .detail-why {
+            background: #f0f4ff;
+            border-left: 3px solid #3498db;
+        }
+        .detail-why .label { color: #2980b9; font-weight: 600; font-size: 11px; }
+        .issue-location { font-size: 12px; color: var(--text-light); margin-top: 6px; }
+
+        .footer {
+            text-align: center; padding: 30px;
+            color: var(--text-light); font-size: 13px;
+            border-top: 1px solid var(--border); margin-top: 20px;
+            line-height: 2;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- ===== 封面 ===== -->
+    <div class="cover">
+        <h1>博士论文盲审标准严格审查报告</h1>
+        <div class="subtitle">STRICT REVIEW REPORT — DOCTORAL BLIND REVIEW STANDARD</div>
+        <div class="thesis-title">胸部X光多模态辅助诊断中融合策略的对比研究</div>
+        <div class="meta">
+            <div class="meta-item"><strong>审查标准：</strong>博士学位论文盲审</div>
+            <div class="meta-item"><strong>审查日期：</strong>2026年7月26日</div>
+            <div class="meta-item"><strong>发现问题：</strong>共42项</div>
+        </div>
+    </div>
+
+    <!-- ===== 总评 ===== -->
+    <div class="verdict-card">
+        <h2>审查总体结论</h2>
+        <p class="verdict-text">
+            以博士学位论文盲审标准审查本文，发现论文在<strong>数学公式正确性、数据一致性、文献引用规范性、逻辑论证严密性</strong>等方面存在多项严重问题。
+            其中最致命的是第二章晚期融合分类器公式维度标注互换、pos_weight BCE损失函数公式表述错误、以及第四章模型总参数量3.05B的计算错误（实际约为1.66B），
+            这三处错误属于<strong>可直接判定不通过</strong>的硬伤。此外，全文残留大量草稿注释和图片占位符，表明论文尚未完成最终的整理定稿，
+            不符合任何学位论文的提交规范。
+        </p>
+        <div class="verdict-label">不合格（需大修后重审）</div>
+
+        <div class="score-grid">
+            <div class="score-box">
+                <span class="score" style="color:var(--danger)">55</span>
+                <div class="label">学术严谨性</div>
+                <div class="bar"><div class="bar-fill" style="width:55%; background:var(--danger)"></div></div>
+            </div>
+            <div class="score-box">
+                <span class="score" style="color:var(--danger)">50</span>
+                <div class="label">规范性</div>
+                <div class="bar"><div class="bar-fill" style="width:50%; background:var(--danger)"></div></div>
+            </div>
+            <div class="score-box">
+                <span class="score" style="color:var(--warning)">62</span>
+                <div class="label">创新性</div>
+                <div class="bar"><div class="bar-fill" style="width:62%; background:var(--warning)"></div></div>
+            </div>
+            <div class="score-box">
+                <span class="score" style="color:var(--warning)">65</span>
+                <div class="label">完整性</div>
+                <div class="bar"><div class="bar-fill" style="width:65%; background:var(--warning)"></div></div>
+            </div>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-mini" style="background:#fdf2f2;">
+                <span class="num" style="color:var(--danger)">5</span>
+                <div class="desc">致命错误</div>
+            </div>
+            <div class="stat-mini" style="background:#fef9e7;">
+                <span class="num" style="color:var(--warning)">8</span>
+                <div class="desc">严重逻辑问题</div>
+            </div>
+            <div class="stat-mini" style="background:#f5eef8;">
+                <span class="num" style="color:#6c5ce7">6</span>
+                <div class="desc">数据不一致</div>
+            </div>
+            <div class="stat-mini" style="background:#fdf2f8;">
+                <span class="num" style="color:#e17055">7</span>
+                <div class="desc">文献引用问题</div>
+            </div>
+            <div class="stat-mini" style="background:#eafaf1;">
+                <span class="num" style="color:var(--success)">16</span>
+                <div class="desc">语言/格式问题</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ===== 一、致命数学/数据错误 ===== -->
+    <div class="section">
+        <div class="section-header header-fatal">
+            一、致命数学与数据错误 <span class="count">5项 — 可直接判定不通过</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-fatal">1</div>
+                    <div class="issue-title">晚期融合分类器公式维度标注互换（W3与W4维度对调）</div>
+                    <span class="issue-level level-fatal">致命</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "其中$W_3 \in \mathbb{R}^{128 \times 512}$，$W_4 \in \mathbb{R}^{9 \times 128}$"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 公式为 $\hat{y} = W_3 \cdot \text{ReLU}(b_3 + W_4 \cdot h_{\text{fused}})$，其中 $h_{\text{fused}} \in \mathbb{R}^{512}$。按矩阵乘法规则：$W_4$ 需将512维映射到128维，故 $W_4 \in \mathbb{R}^{128 \times 512}$；$W_3$ 需将128维映射到9维，故 $W_3 \in \mathbb{R}^{9 \times 128}$。<strong>论文中W3和W4的维度标注完全互换</strong>，导致公式在数学上无法成立。这是最基础的线性代数错误，在博士论文中出现此类错误是不可接受的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为：$W_3 \in \mathbb{R}^{9 \times 128}$，$W_4 \in \mathbb{R}^{128 \times 512}$。
+                </div>
+                <div class="issue-location">位置：第二章 2.3.4节 融合分类层公式</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-fatal">2</div>
+                    <div class="issue-title">pos_weight加权BCE损失函数公式表述错误</div>
+                    <span class="issue-level level-fatal">致命</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 论文公式将权重 $w_c$ 同时乘以正样本项 $y\log(\hat{y})$ 和负样本项 $(1-y)\log(1-\hat{y})$，即 $w_c$ 作用于整个BCE。但<strong>标准PyTorch的pos_weight机制仅对正样本项加权</strong>：$\mathcal{L} = -\sum[w_c \cdot y\log(\hat{y}) + (1-y)\log(1-\hat{y})]$。论文的公式相当于对整个损失做缩放，不是pos_weight加权BCE。如果实际代码中使用的是标准pos_weight（PyTorch BCEWithLogitsLoss的pos_weight参数），则公式与代码不符；如果代码确实对正负项同时加权，则需要说明这不是标准pos_weight方法而是自定义变体。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 核实实际代码实现。若使用标准PyTorch pos_weight，修改公式为仅对正样本项加权：$\mathcal{L}_{\text{wBCE}} = -\frac{1}{N}\sum_{i,c}[w_c \cdot y_{ic}\log(\hat{y}_{ic}) + (1-y_{ic})\log(1-\hat{y}_{ic})]$。
+                </div>
+                <div class="issue-location">位置：第二章 2.4节 (2) pos_weight加权BCE公式</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-fatal">3</div>
+                    <div class="issue-title">模型总参数量3.05B严重计算错误（实际约1.66B）</div>
+                    <span class="issue-level level-fatal">致命</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "模型总参数量 | ~3.05B | BiomedCLIP(~110M) + Qwen2.5-1.5B(~1.5B) + 分类头(~48M)"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 110M + 1500M + 48M = 1658M ≈ <strong>1.66B</strong>，而非3.05B。论文声称的3.05B约为实际值的1.84倍，误差接近一倍。更严重的是，基于错误的3.05B计算的"参数量压缩比98.43%"也是错的——正确值应为 48/1658 = 2.90%，即压缩比97.10%。这一错误同时出现在第四章表14和第六章结论(3)中，属于全文性数据错误。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将模型总参数量修改为~1.66B（或列出各组件精确参数量后求和），压缩比修改为97.10%。同步修改第六章6.1节结论(3)中的"3.05B"和"98.43%"。
+                </div>
+                <div class="issue-location">位置：第四章 4.6节表14；第二章2.3.2节；第六章6.1节(3)</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-fatal">4</div>
+                    <div class="issue-title">数据集划分比例7:1.5:1.5与实际数据严重不符</div>
+                    <span class="issue-level level-fatal">致命</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "数据集按7:1.5:1.5的比例划分" / "训练集5,349 | 71.6% | 验证集1,099 | 14.7% | 测试集1,018 | 13.6%"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 7:1.5:1.5即70%:15%:15%，对应7466条样本应为5226:1120:1120。但实际划分为5349:1099:1018，实际比例为71.6%:14.7%:13.6% ≈ 7:1.44:1.33。<strong>声称的比例与实际数据完全不符</strong>。此外，5349+1099+1018=7466，总数虽然对得上，但三个子集的比例均与7:1.5:1.5偏离，说明要么划分方法有误，要么声称的比例是事后编造的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 核实实际划分逻辑（如是否按患者ID分层划分导致比例偏离），如实报告实际比例。若按患者划分，应说明"按患者级别7:1.5:1.5划分后，样本级别实际比例为71.6%:14.7%:13.6%"。
+                </div>
+                <div class="issue-location">位置：第三章 3.1.1节 表3</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-fatal">5</div>
+                    <div class="issue-title">表13逐类F1加和与表10的Macro F1=0.1503不一致</div>
+                    <span class="issue-level level-fatal">致命</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表13逐类F1值：心影增大0.0941 + 胸腔积液0.2800 + 肺炎0.0000 + 肺浸润0.0000 + 气胸0.0000 + 肺结节0.0000 + 肺水肿0.0000 + 肺不张0.0000 + 正常0.8286 = 1.2027。若按9类计算Macro F1 = 1.2027/9 = 0.1336，<strong>不等于表10中的0.1503</strong>。若按8类（排除肺浸润）计算 = 1.2027/8 = 0.1503，与表10吻合。但表10和表13标题均未说明Macro F1是8类还是9类平均，读者无法判断计算口径。同一篇论文中两个表格的同一指标使用不同的计算口径而不做任何说明，属于严重的学术规范问题。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 在表10和表13中统一标注Macro F1的计算口径（如"Macro F1（排除肺浸润，8类平均）"），或统一改为9类平均并相应修改数值。全文所有Macro指标必须保持一致的计算口径。
+                </div>
+                <div class="issue-location">位置：第四章 4.2节表10 vs 4.4节表13</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 二、严重逻辑问题 ===== -->
+    <div class="section">
+        <div class="section-header header-logic">
+            二、严重逻辑问题 <span class="count">8项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">1</div>
+                    <div class="issue-title">"AUC优化策略"全文多次使用但从未定义</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "Focal Loss + AUC优化"作为"最终最佳模型"的配置，在摘要、第四章、第六章中反复出现。但<strong>全文没有任何一处定义"AUC优化"具体是什么</strong>——是一种损失函数？一种训练策略？一种超参数搜索方法？一种学习率调度方案？读者完全无法理解这一核心概念，更无法复现实验。对于博士论文而言，核心实验配置的关键概念不可定义是致命的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 在第二章2.4节或第三章3.3节增加专门的段落定义"AUC优化策略"的具体含义：是直接以AUC为优化目标的代理损失（如RankNet/LambdaRank）？还是在Focal Loss基础上增加AUC相关的正则项？或是验证集上以AUC为标准的模型选择策略？必须给出明确定义和数学表述。
+                </div>
+                <div class="issue-location">位置：第二章2.4节(3)；第三章表7"损失函数"行；第四章4.2节表10</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">2</div>
+                    <div class="issue-title">结论使用"显著优于"但未做任何统计检验</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "晚期融合策略在诊断准确性上显著优于早期融合"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "显著"在学术语境中特指统计显著性（p&lt;0.05或类似标准）。论文自己在4.1.2节承认"未完成该项检验"，却仍在结论中使用"显著优于"的表述。这是<strong>自相矛盾的逻辑错误</strong>。此外，AUC差异0.0528在气胸仅8例阳性的测试集上，完全可能是不显著的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将"显著优于"修改为"在Macro AUC上领先"或"在当前实验配置下优于"。若要使用"显著"，必须补充Bootstrap检验或DeLong检验结果。
+                </div>
+                <div class="issue-location">位置：第六章6.1节结论(1)</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">3</div>
+                    <div class="issue-title">肺炎F1=0.0000（14%阳性率，非罕见类别）未充分讨论</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表13显示肺炎（测试集143例阳性，占14%）的F1=0.0000，Precision=0.0000，Recall=0.0000，意味着模型对肺炎<strong>完全没有任何预测能力</strong>（所有样本都预测为阴性）。肺炎是测试集中阳性占比第二高的类别（仅次于正常的71.7%），远非罕见类别。论文仅泛泛讨论"AUC与F1的反差"，完全没有针对这一具体灾难性失败进行分析。一个在14%阳性率类别上F1为0的模型被命名为"最终最佳模型"，这在逻辑上是不可接受的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 增加"肺炎类别零F1原因分析"段落：检查默认阈值0.5是否过高导致所有预测概率低于阈值；分析肺炎与肺浸润在视觉特征上的混淆；讨论是否存在标签噪声（放射科报告中pneumonia与infiltration的标注不一致）。如果模型在第二大阳性类别上完全失效，应重新审视"最佳模型"的命名。
+                </div>
+                <div class="issue-location">位置：第四章4.4.1节表13及分析</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">4</div>
+                    <div class="issue-title">数据消融100%数据AUC(0.8348)高于"最佳模型"AUC(0.8319)未解释</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表12中Exp-A4（100%数据，12 epochs）验证集Macro AUC=0.8348，而表10中Exp-3（"最终最佳模型"，Focal Loss + AUC优化，15 epochs）测试集Macro AUC=0.8319。虽然一个是验证集一个是测试集，但如果100%数据的消融实验在验证集上就超过了"最佳模型"在测试集上的表现，读者会质疑：为什么不选Exp-A4作为最佳模型？两者的实验配置差异是什么？论文完全没有讨论这一矛盾。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 明确说明Exp-A4和Exp-3的配置差异（损失函数、训练轮数、是否阈值优化等），解释AUC差异的原因。若Exp-A4确实更优，应重新审视"最佳模型"的选择标准。
+                </div>
+                <div class="issue-location">位置：第四章4.3节表12 vs 4.2节表10</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">5</div>
+                    <div class="issue-title">"12.4%的AUC代价换取90%的训练成本节约"归因错误</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 结论(3)称LoRA实现了"12.4%的AUC代价换取90%的训练成本节约"。但90%的训练成本节约来自<strong>使用10%的数据</strong>（9分钟 vs 99分钟），而非来自LoRA。LoRA的作用是降低可训练参数量和显存占用，使得在有限GPU上可以训练大模型。数据量的减少是实验设计的人为选择，与LoRA无关。将数据缩减带来的成本节约归因于LoRA，属于因果归因错误。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 修改表述为"通过LoRA参数高效微调，即使仅使用10%训练数据，模型仍能保持87.6%的AUC性能；同时因数据量减少，训练成本降低约90%"。明确区分LoRA的作用（参数高效、低显存）和数据缩减的作用（训练时间减少）。
+                </div>
+                <div class="issue-location">位置：第四章4.3.2节；第六章6.1节结论(3)</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">6</div>
+                    <div class="issue-title">"最终最佳模型"评价标准与临床意义严重脱节</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 尽管论文已增加"评价标准说明"段落，但问题依然存在：Exp-3的Recall仅0.1282（漏诊率87.2%），而Exp-2的Recall为0.4554（漏诊率54.5%）。在医疗诊断中，漏诊的代价远高于误诊。一个漏诊率87%的模型被称为"最佳"，即使在纯学术语境中也难以自圆其说。论文以"AUC不受阈值影响"为由选择Exp-3，但Exp-3的AUC仅比Exp-2高0.0174（0.8319 vs 0.8145），而Recall低了3.5倍。这种微小的AUC优势是否值得如此巨大的Recall牺牲，论文没有给出有说服力的论证。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 考虑将"最佳模型"的命名改为分场景讨论："以AUC为标准的最佳判别模型（Exp-3）"和"以临床可用性为标准的最佳诊断模型（Exp-2）"，避免单一"最佳"的表述。或者引入综合评分公式（如 $Score = 0.5 \times AUC + 0.3 \times F1 + 0.2 \times Recall$）进行量化比较。
+                </div>
+                <div class="issue-location">位置：第四章4.2.2节；第六章6.1节结论(2)</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">7</div>
+                    <div class="issue-title">表2数据集统计"异常病例""正常病例""多标签阳性样本"三者关系不清</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表2列出：异常病例2470（33.1%）、正常病例1485（19.9%）、多标签阳性样本3511（47.0%）。三者之和恰好为7466，但这三个类别的定义和关系未做任何说明。读者无法理解"异常病例"和"多标签阳性样本"的区别——前者是否指单标签阳性？后者是否指多标签阳性？正常病例19.9%与表4中no_finding训练集阳性4007（74.9%）之间是什么关系？这些基础数据定义不清会导致后续所有分析的可信度存疑。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 在表2下方增加说明："异常病例指至少一个疾病标签为阳性的样本（不含no_finding）；正常病例指所有疾病标签均为阴性（即no_finding=1）的样本；多标签阳性样本指同时有两个及以上疾病标签为阳性的样本。"并核实19.9%与74.9%之间的逻辑关系（是否因为同一患者多次检查导致）。
+                </div>
+                <div class="issue-location">位置：第三章3.1.1节表2</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-logic">8</div>
+                    <div class="issue-title">早期融合推理延迟"约增加3-5%"为估算值而非实测值</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "早期融合需要将视觉token与文本token拼接后共同输入Transformer，序列长度从L_t增加到L_t+1，推理延迟略高（约增加3-5%，具体取决于文本长度）"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "约增加3-5%"没有实测数据支撑，纯属理论推测。博士论文中所有性能数据必须有实测依据。"具体取决于文本长度"说明作者自己也知道这个估计不准确。此外，序列长度增加1个token在自注意力中的实际计算开销取决于序列总长度——如果L_t=512，增加1个token仅增加0.2%的序列长度，远小于3-5%。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 要么补充Early Fusion的实际推理延迟测量数据，要么删除这一估算表述，仅说明"由于序列长度增加，早期融合的推理延迟理论上略高于晚期融合"。
+                </div>
+                <div class="issue-location">位置：第四章4.1.2节(4)推理延迟</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 三、数据不一致 ===== -->
+    <div class="section">
+        <div class="section-header header-data">
+            三、数据不一致与计算错误 <span class="count">6项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">1</div>
+                    <div class="issue-title">摘要中"5.3个百分点"实为5.28个百分点，四舍五入不规范</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 0.8319 - 0.7791 = 0.0528 = 5.28个百分点。摘要中写"约5.3个百分点"，正文4.1.2节写"5.28个百分点"。同一数据在摘要和正文中精度不一致，应统一。建议摘要保留两位小数"5.28个百分点"或明确标注"约5.3个百分点（精确值5.28）"。
+                </div>
+                <div class="issue-location">位置：摘要；第四章4.1.2节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">2</div>
+                    <div class="issue-title">表7"训练轮数10-15"过于模糊，未说明各配置对应轮数</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表7将训练轮数列为"10-15，依损失函数配置而定"，但未说明哪些配置用10、哪些用15。第四章中Early Fusion用10 epoch、Late Fusion用15 epoch，但Exp-4/5/6等其他实验用了多少epoch？数据消融实验中Exp-A1/A2/A3用5 epoch、Exp-A4用12 epoch——这些信息分散在各处，表7作为超参数总表应当汇总。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将表7改为列出各实验配置的具体训练轮数，或增加一个"各实验训练轮数对照表"。
+                </div>
+                <div class="issue-location">位置：第三章3.3节表7</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">3</div>
+                    <div class="issue-title">表7"损失函数 | Focal Loss(γ=2.0)+AUC优化 | 最佳配置"混淆了超参数与结论</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 超参数表应列出所有实验配置的参数，而非仅列"最佳配置"。将"Focal Loss + AUC优化"标注为"最佳配置"放在超参数表中，等于在方法描述阶段就预设了实验结论，属于循环论证。此外，ASL、BCE等其他损失函数的配置参数也未在表中列出。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将损失函数行改为列出所有对比的损失函数及其超参数（如"BCE / pos_weight BCE (w_c=N_neg/N_pos) / Focal Loss (γ=2.0, α=0.25) / ASL / ..."），移除"最佳配置"标注。
+                </div>
+                <div class="issue-location">位置：第三章3.3节表7</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">4</div>
+                    <div class="issue-title">A100 80GB与"分配份额8GB"的关系未在表5中说明</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 表5写"NVIDIA A100 80GB"，但第二章2.3.2节提到"单卡显存受限（A100 80GB分配份额8GB）"，第四章4.6节提到"在8GB显存GPU上即可运行"。论文实际可用的GPU显存仅为8GB（可能是云共享GPU的份额限制），但表5写80GB会误导读者认为实验在80GB显存环境下进行。这对其他研究者评估实验可复现性造成严重影响。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 表5修改为"NVIDIA A100 80GB（实际分配份额8GB）"，或拆分为"物理GPU"和"可用显存"两行。
+                </div>
+                <div class="issue-location">位置：第三章3.2节表5；第二章2.3.2节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">5</div>
+                    <div class="issue-title">第一章人口数据与医师缺口数据逻辑链断裂</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 文中说2023年每万人口0.6名影像诊断医师，全国约8万人。然后说"到2025年达到13万人，每万人口0.92名"，但"人才缺口仍超过14万"。若13万人+14万缺口=27万总需求，则每万人口需要约1.93名——这个数字从何而来？与发达国家的比较基准是什么？<strong>14万缺口的数据来源和计算方法完全没有交代</strong>。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 补充14万缺口的计算依据：如"按照OECD国家平均每万人口2.5名放射科医师的标准测算，我国14亿人口需要约35万名，现有13万名，缺口约22万名"或类似有出处的计算。同时核实[2]的引用是否确实包含这些数据。
+                </div>
+                <div class="issue-location">位置：第一章1.1.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-data">6</div>
+                    <div class="issue-title">"全球每年胸部X光检查量逾14亿例次"引用来源错误</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "全球每年胸部X光检查量逾14亿例次[8]"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> [8]是CheXagent论文（Chen Z et al., 2024），主题是胸部X光视觉语言模型，<strong>并非全球X光检查量的统计数据来源</strong>。该统计数字的真正来源可能是WHO报告或相关流行病学文献。错误引用不仅违反学术规范，更让读者质疑该数据的真实性。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 查找"14亿例次"的原始出处（如WHO Global Health Observatory数据或相关综述），替换为正确的参考文献。若无法找到可靠来源，应删除该数据或改为有据可查的表述。
+                </div>
+                <div class="issue-location">位置：第一章1.1.1节；摘要</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 四、文献引用问题 ===== -->
+    <div class="section">
+        <div class="section-header header-cite">
+            四、文献引用问题 <span class="count">7项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">1</div>
+                    <div class="issue-title">[5] RadFM文献标题错误且作者名不匹配</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 参考文献列表中[5]的标题为"RadFM: Transferring foundational visual models to adaption for general radiology image generation"——存在三重错误：（1）"to adaption for"语法错误，应为"to adapt to"或"for adaptation in"；（2）"image generation"应为"image understanding"或"image interpretation"，RadFM是理解模型而非生成模型；（3）正文中称作者为"吴超逸等人"，但参考文献作者为"Wu C, Lin W, Zhao Z"——"Wu C"通常对应"吴晨"或类似拼音，与"吴超逸"（Wu Chaoyi）不匹配。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 核实RadFM的准确发表信息（原始arXiv标题、正式发表venue、作者全名），修正标题和作者信息。若正文需要中文表述作者名，应确保与参考文献中的拼音对应一致。
+                </div>
+                <div class="issue-location">位置：第一章1.2.2节；第七章参考文献[5]</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">2</div>
+                    <div class="issue-title">[4] Med-PaLM被误引为"Med-PaLM Multimodal"</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> [4]的文献是"Large language models encode clinical knowledge"（Nature, 2023），这是<strong>Med-PaLM</strong>的论文，主要关于医学问答的语言模型。但正文多次引用为"Med-PaLM Multimodal[4]"，暗示其为多模态模型。Med-PaLM的多模态版本（Med-PaLM M）发表于另一篇论文（"Towards generalist biomedical AI", NEJM AI, 2024），恰好是参考文献[38]。两者被混淆。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 若引用的是Med-PaLM（纯文本），正文应去掉"Multimodal"后缀；若引用的是多模态版本，应改为引用[38]。建议统一使用[38]来支撑多模态AI的论述。
+                </div>
+                <div class="issue-location">位置：第一章1.1.1节、1.2.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">3</div>
+                    <div class="issue-title">[36] Qwen2.5技术报告作者信息疑似编造</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "[36] Yang A, Ba J, et al. Qwen2.5 technical report[J]. arXiv preprint arXiv:2412.15115, 2024."
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> Qwen2.5技术报告的官方作者署名为"Qwen Team"（阿里巴巴通义千问团队），而非"Yang A, Ba J, et al."。"Yang A"和"Ba J"这两个名字在Qwen2.5技术报告中并非前两位作者。<strong>编造或错误标注作者信息属于学术不端行为</strong>。此外，arXiv预印本不应标注为[J]（期刊论文格式）。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 修改为"[36] Qwen Team. Qwen2.5 technical report[EB/OL]. arXiv preprint arXiv:2412.15115, 2024."，并将文献类型从[J]改为[EB/OL]。
+                </div>
+                <div class="issue-location">位置：第七章参考文献[36]</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">4</div>
+                    <div class="issue-title">[14] ASL缩写与全称不一致</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 正文将ASL展开为"Asymmetric Simulated Loss"，但参考文献[14]标题为"Asymmetric simulated annealing loss"——全称中多了"annealing"（退火）一词。若原文确实包含"annealing"，则缩写应为ASAL而非ASL；若缩写ASL是作者自定义的简称，应在首次出现时注明"以下简称为ASL"。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 统一缩写与全称。建议采用原始论文的完整名称"Asymmetric Simulated Annealing Loss"，缩写为ASAL；或在首次出现时说明"Asymmetric Simulated Annealing Loss（简称ASL）"。
+                </div>
+                <div class="issue-location">位置：第二章2.4节(4)；第七章参考文献[14]</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">5</div>
+                    <div class="issue-title">7篇参考文献从未在正文中引用（孤儿文献）</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 以下参考文献在正文中<strong>从未被引用</strong>，属于"孤儿文献"：[11]（BiomedCLIP for segmentation）、[21]（Attention is all you need）、[29]（ResNet）、[30]（AdamW）、[31]（Adam）、[39]（U-Net）、[40]（GPT-3）。其中Attention is all you need[21]是Transformer的奠基论文，第二章详述了Transformer架构却未引用该文，反而引用了[22]（ViT）和[23]（BERT），这是不合理的。ResNet[29]和U-Net[39]与本文研究内容（多模态融合）关联度低，可能是为凑文献数量而添加的。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> （1）在第二章Transformer架构描述处补充引用[21]；（2）评估[29][39][40]是否确实与本文相关，若无关则删除；（3）确保所有参考文献在正文中至少被引用一次。
+                </div>
+                <div class="issue-location">位置：第七章参考文献[11][21][29][30][31][39][40]</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">6</div>
+                    <div class="issue-title">正文提及R2GenGPT但未列入参考文献</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 第一章1.2.1节提到"R2GenGPT等放射科报告自动生成模型进一步推动了文本端的多模态融合"，但参考文献列表中未找到R2GenGPT的引用。正文提及的具体方法或模型必须有对应文献。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 补充R2GenGPT的参考文献（Wang Z et al., 2023），或删除该提及。
+                </div>
+                <div class="issue-location">位置：第一章1.2.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-cite">7</div>
+                    <div class="issue-title">arXiv预印本格式标注不统一</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 参考文献中arXiv预印本的格式标注不统一：[8]标注为[J]（期刊）、[36]标注为[J]、[15]标注为[R]、[24]无标注。按GB/T 7714标准，arXiv预印本应统一标注为[EB/OL]（电子资源/在线）格式，并附arXiv编号和访问日期。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 所有arXiv预印本统一格式为：作者. 标题[EB/OL]. arXiv preprint arXiv:XXXX.XXXXX, 年份. 并确保与正文中其他[J]/[C]格式区分清晰。
+                </div>
+                <div class="issue-location">位置：第七章参考文献[8][15][24][36]</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 五、语言表达与语病 ===== -->
+    <div class="section">
+        <div class="section-header header-lang">
+            五、语言表达与语病 <span class="count">8项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">1</div>
+                    <div class="issue-title">全文残留大量草稿注释和写作过程提示</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 各章节末尾大量残留草稿注释，如："本章约3200字，涵盖了系统架构、两种融合策略的完整数学描述..."、"请审阅第二章。确认无误后我继续写第三章"、"本章约1800字，涵盖数据集统计..."、"请审阅第三章。确认后我继续写第四章"等。这些是写作过程中的对话残留，<strong>在任何正式学位论文中出现都是不可接受的</strong>，表明论文未经过基本的审校流程。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 删除所有章节末尾的"本章约X字"、"请审阅"、"确认后我继续写"等草稿注释。全文搜索"请审阅""本章约""确认后"关键词并逐一清除。
+                </div>
+                <div class="issue-location">位置：第二至第七章各章末尾</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">2</div>
+                    <div class="issue-title">全文残留"建议插入"图片占位符未替换</div>
+                    <span class="issue-level level-serious">严重</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 多处图片引用仍为占位符形式，如"图2 融合策略对比柱状图（建议插入：outputs/paper_charts/01_overall_comparison.png 或 07_fusion_strategy.png，横向对比Early/Late的AUC和F1）"。论文中不应出现"建议插入"的编写指示，图表要么已经插入并配以正式标题，要么不列出。<strong>共发现10处以上此类占位符</strong>。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将所有"（建议插入：...）"替换为正式的图片引用和标题说明，或在docx中直接插入对应图片。删除所有编写指示性文字。
+                </div>
+                <div class="issue-location">位置：第四章图2-图7；第五章图8-图10</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">3</div>
+                    <div class="issue-title">"据...调研数据显示"句式杂糅</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "据2023年国家放射影像质控中心调研数据显示"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "据...显示"是常见的句式杂糅错误。"据..."和"...显示"两种句式混用。应改为"据2023年国家放射影像质控中心调研报告"或"2023年国家放射影像质控中心调研数据显示"。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为"2023年国家放射影像质控中心调研数据显示"或"据2023年国家放射影像质控中心调研报告"。
+                </div>
+                <div class="issue-location">位置：第一章1.1.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">4</div>
+                    <div class="issue-title">"预训练于PMC-15M数据集"语序不当</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "该模型基于Vision Transformer Base（ViT-B/16）架构预训练于PMC-15M数据集"——"预训练于"是生硬的翻译腔，中文自然表达应为"在...上预训练"。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为"该模型基于Vision Transformer Base（ViT-B/16）架构，在PMC-15M数据集上进行预训练"。
+                </div>
+                <div class="issue-location">位置：第二章2.3.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">5</div>
+                    <div class="issue-title">第二章"首先...其次...再次"机械连接词</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "首先，不同疾病类别之间存在严重的样本不均衡现象...；其次，同一患者可能同时存在多种并发病变...；再次，放射科医师在做出诊断时..."
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 此前用户已明确要求避免"首先、其次、然后"等机械连接词，但第二章2.1节仍保留了这一句式。建议用语义衔接替代机械编号。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为"不同疾病类别之间存在严重的样本不均衡现象...。同时，同一患者可能...。更重要的是，放射科医师在做出诊断时..."。
+                </div>
+                <div class="issue-location">位置：第二章2.1节</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">6</div>
+                    <div class="issue-title">第二章文本预处理使用箭头符号（→）不够正式</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "将放射科报告中的findings和impression拼接为一段完整文本 → 使用Qwen2.5的分词器编码为token ID序列 → 输入Transformer编码器 → 取首位置的输出作为句向量"——箭头符号（→）在学术论文正文中不够正式，应使用文字描述或编号步骤。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为分步描述："（1）将放射科报告中的findings和impression拼接为一段完整文本；（2）使用Qwen2.5的分词器..."或用分号连接的完整句子。
+                </div>
+                <div class="issue-location">位置：第二章2.3.2节文本输入预处理</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">7</div>
+                    <div class="issue-title">摘要数据来源标注冗余</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "晚期融合的验证集Macro AUC达到0.8319（验证集）"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "验证集Macro AUC"和"（验证集）"重复出现，读起来累赘。类似问题在摘要中多次出现。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 统一标注方式。若已在指标名中包含"验证集"，则括号中不必重复；或改为"Macro AUC达到0.8319（验证集）"，去掉指标名前的"验证集"。
+                </div>
+                <div class="issue-location">位置：第七章摘要（中英文）</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-lang">8</div>
+                    <div class="issue-title">第五章"缓存命中率在实际测试中可达15-25%"缺乏依据</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "该策略有效避免了相同或高度相似的影像重复推理——在真实临床场景中，同一患者的复查胸片往往具有极高的像素相似度，缓存命中率在实际测试中可达15-25%。"——这里的"实际测试"是什么测试？测试了多少样本？用什么数据集？"15-25%"这一区间过宽且无测试细节支撑，可能是编造的数据。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 若确有测试数据，补充测试条件（样本数、测试集、命中率计算方法）；若无实际测试，删除"可达15-25%"的量化声称，改为定性描述"缓存机制可避免重复影像的冗余推理"。
+                </div>
+                <div class="issue-location">位置：第五章5.1.1节缓存去重机制</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 六、格式问题 ===== -->
+    <div class="section">
+        <div class="section-header header-format">
+            六、格式问题 <span class="count">5项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-format">1</div>
+                    <div class="issue-title">全文公式缺少编号，无法交叉引用</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 第二章包含大量数学公式（视觉编码器、LoRA、早期/晚期融合、损失函数、Grad-CAM），但<strong>没有任何一个公式有编号</strong>。正文需要引用公式时（如"如式(2-1)所示"）无法定位。博士论文中所有独立成行的公式必须按章节编号。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 按章节为所有公式编号，如第二章第一个公式编号为(2-1)，第二个为(2-2)，以此类推。在正文中引用时使用"如式(2-3)所示"。
+                </div>
+                <div class="issue-location">位置：第二章全部公式</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-format">2</div>
+                    <div class="issue-title">Grad-CAM公式中多余的大括号</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "$$\alpha_k^c = \frac{1}{Z_l}\sum_{i=1}^{u}\sum_{j=1}^{v}\frac{\partial Y^c}{\partial A^l_{ij,k}}}$$"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 公式末尾有一个多余的右大括号"}"，属于LaTeX排版错误。虽然不影响docx中的显示，但在源文件中会引发渲染异常。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 删除多余的右大括号。
+                </div>
+                <div class="issue-location">位置：第二章2.5.1节步骤2公式</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-format">3</div>
+                    <div class="issue-title">表格标题格式不统一</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 部分表格标题使用"表X"加粗格式（如"表9 早期融合与晚期融合对比（验证集结果）"），部分仅用文字描述（如"训练效率与性能的权衡"表无编号）。全文19个表格中，部分有编号部分无编号，格式不统一。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 所有表格统一编号为"表1"至"表N"，标题格式统一为"表X [标题]"，置于表格上方居中。
+                </div>
+                <div class="issue-location">位置：第四章4.3.2节"训练效率与性能的权衡"表</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-format">4</div>
+                    <div class="issue-title">代码块在正文中使用等宽字体但未标注为代码</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 第五章5.1.1节中的业务逻辑流程使用了代码块格式（三反引号包裹），内容是伪代码描述。在学术论文中，伪代码应有算法编号和格式（如Algorithm 1），而非直接使用Markdown代码块。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将代码块改为"算法1：诊断请求处理流程"的正式算法描述格式，或改为文字段落描述。
+                </div>
+                <div class="issue-location">位置：第五章5.1.1节业务逻辑流程</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-format">5</div>
+                    <div class="issue-title">英文摘要中"Early Fusion's"省略号用法不规范</div>
+                    <span class="issue-level level-minor">次要</span>
+                </div>
+                <div class="issue-detail detail-quote">
+                    "surpassing Early Fusion's 0.7791"
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> "Early Fusion's 0.7791"省略了"AUC of"，不够正式。学术英文中应完整表述为"surpassing Early Fusion's Macro AUC of 0.7791"。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 改为"surpassing Early Fusion's Macro AUC of 0.7791 (validation set)"。
+                </div>
+                <div class="issue-location">位置：第七章英文摘要</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 七、结构与思路问题 ===== -->
+    <div class="section">
+        <div class="section-header header-structure">
+            七、结构与思路问题 <span class="count">3项</span>
+        </div>
+        <div class="section-body">
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-structure">1</div>
+                    <div class="issue-title">研究范围过宽，核心问题（融合策略对比）被稀释</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 论文同时试图解决5个问题：融合策略对比、损失函数优化、小样本LoRA有效性、可解释性、系统部署。每个问题都只能浅尝辄止，导致<strong>核心研究问题（融合策略对比）的论证深度不足</strong>。特别是第五章系统实现占全文约2200字，与核心研究问题关联度低，更像是工程文档而非学术研究。博士论文应当聚焦核心问题深入挖掘，而非铺摊子做百科全书。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> （1）将第五章系统实现大幅压缩至附录或一小节；（2）将损失函数消融和数据规模消融作为支撑性工作，减少篇幅；（3）将节省的篇幅用于深化融合策略对比的理论分析和实验讨论——例如增加不同文本长度下Early/Late Fusion的性能差异分析、增加融合策略在不同疾病类别上的差异化表现讨论。
+                </div>
+                <div class="issue-location">位置：全文结构</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-structure">2</div>
+                    <div class="issue-title">第四章实验组织缺乏递进逻辑，各实验平行罗列</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 第四章4.1-4.6节呈现为六个平行的实验模块，缺乏递进式的论证逻辑。理想的实验组织应该是：先建立基线（融合策略对比）→ 在最优策略上优化（损失函数消融）→ 验证鲁棒性（数据规模消融）→ 深入分析（逐类性能）→ 可解释性验证。但当前论文的4.4节（逐类分析）放在4.3节（数据消融）之后，打断了"先优化后分析"的逻辑链条。4.6节（推理效率）与核心研究问题关系最弱，却放在最后。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 重新组织第四章结构：4.1融合策略对比（核心实验）→ 4.2损失函数优化（在最优策略上）→ 4.3逐类性能深度分析（解释为何最优）→ 4.4数据规模消融（验证鲁棒性）→ 4.5可解释性 → 4.6推理效率（简略）。增加各节之间的过渡段落，明确"上一步结论引出下一步问题"的逻辑关系。
+                </div>
+                <div class="issue-location">位置：第四章整体结构</div>
+            </div>
+
+            <div class="issue">
+                <div class="issue-header">
+                    <div class="issue-num num-structure">3</div>
+                    <div class="issue-title">结论(5)系统实现与核心研究问题脱节</div>
+                    <span class="issue-level level-major">主要</span>
+                </div>
+                <div class="issue-detail detail-problem">
+                    <span class="label">【问题】</span> 第六章6.1节结论(5)大篇幅描述系统架构（"基于Spring Boot BFF层 + FastAPI AI推理层 + Vue前端 + Docker Compose编排"），但这些工程实现细节与论文的核心研究问题（融合策略对比）无直接关联。将工程实现列为"主要结论"之一，稀释了学术贡献的聚焦度。系统实现是支撑性工作，不应与融合策略对比的学术发现并列。
+                </div>
+                <div class="issue-detail detail-fix">
+                    <span class="label">【修改建议】</span> 将结论(5)压缩为一句话概述："构建了从影像上传到诊断结果展示的原型系统，验证了模型在实际部署环境下的推理效率"，删除架构细节。将系统架构描述移至第五章或附录。
+                </div>
+                <div class="issue-location">位置：第六章6.1节结论(5)</div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ===== 总结 ===== -->
+    <div class="verdict-card" style="margin-top: 30px;">
+        <h2>修改优先级汇总</h2>
+        <div style="font-size:14px; line-height:2.2;">
+            <p style="margin-bottom:12px;"><strong style="color:var(--danger);">第一优先级（必须修改，否则不予通过）：</strong></p>
+            <p style="margin-bottom:8px; padding-left:20px;">1. 修正第二章晚期融合公式W3/W4维度互换<br>
+            2. 修正pos_weight BCE公式表述（仅对正样本加权）<br>
+            3. 修正模型总参数量3.05B→1.66B及压缩比98.43%→97.10%<br>
+            4. 修正数据集划分比例7:1.5:1.5与实际不符<br>
+            5. 统一表10与表13的Macro F1计算口径并明确标注<br>
+            6. 定义"AUC优化策略"的具体含义<br>
+            7. 删除全部草稿注释和图片占位符<br>
+            8. 修正[36]Qwen2.5作者信息和[5]RadFM标题</p>
+
+            <p style="margin-bottom:12px;"><strong style="color:var(--warning);">第二优先级（建议修改，影响论文质量）：</strong></p>
+            <p style="margin-bottom:8px; padding-left:20px;">9. 深入讨论肺炎F1=0.0000的原因<br>
+            10. 解释Exp-A4 AUC(0.8348)高于"最佳模型"AUC(0.8319)<br>
+            11. 修正"显著优于"的无统计检验表述<br>
+            12. 重新审视"最佳模型"命名（Recall仅0.1282）<br>
+            13. 修正"14亿例次"引用来源[8]<br>
+            14. 为所有公式添加编号<br>
+            15. 清理7篇孤儿参考文献</p>
+
+            <p style="margin-bottom:12px;"><strong style="color:var(--success);">第三优先级（改进建议，提升论文品质）：</strong></p>
+            <p style="padding-left:20px;">16. 重组第四章实验结构为递进逻辑<br>
+            17. 压缩第五章系统实现篇幅<br>
+            18. 修正全文语病和格式不统一之处<br>
+            19. 补充14万医师缺口的计算依据<br>
+            20. 修正"12.4%AUC代价换90%成本节约"的归因错误</p>
+        </div>
+    </div>
+
+    <div class="footer">
+        审查报告生成时间：2026年7月26日<br>
+        审查标准：博士学位论文盲审规范<br>
+        本报告以最严格的学术标准审查，旨在帮助作者发现并修正问题，提升论文质量<br>
+        修改后论文文档：d:\毕业论文\outputs\胸部X光多模态辅助诊断中融合策略的对比研究.docx
+    </div>
+
+</div>
+</body>
+</html>

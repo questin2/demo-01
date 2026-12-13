@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>论文优化修改标注报告</title>
+<style>
+  :root {
+    --bg: #fafafa;
+    --surface: #ffffff;
+    --border: #e2e8f0;
+    --text: #1a202c;
+    --text-muted: #64748b;
+    --brand: #7c3aed;
+    --accent: #0ea5e9;
+    --danger: #ef4444;
+    --success: #10b981;
+    --warning: #f59e0b;
+    --code-bg: #f1f5f9;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body {
+    font-family: 'Noto Sans CJK SC', 'PingFang SC', 'Microsoft YaHei', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.8;
+    padding: 40px 20px;
+  }
+  .container { max-width: 960px; margin: 0 auto; }
+  h1 {
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text);
+  }
+  .subtitle { color: var(--text-muted); font-size: 14px; margin-bottom: 32px; }
+  .summary-bar {
+    display: flex;
+    gap: 16px;
+    margin-bottom: 40px;
+    flex-wrap: wrap;
+  }
+  .stat-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 28px;
+    flex: 1;
+    min-width: 140px;
+  }
+  .stat-num { font-size: 32px; font-weight: 700; color: var(--brand); }
+  .stat-label { font-size: 13px; color: var(--text-muted); margin-top: 4px; }
+  .category {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .category-header {
+    padding: 16px 24px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .category-tag {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 6px;
+    color: white;
+  }
+  .tag-c { background: var(--danger); }
+  .tag-d { background: var(--warning); }
+  .tag-e { background: var(--accent); }
+  .tag-b { background: var(--brand); }
+  .tag-a { background: var(--success); }
+  .tag-f { background: #6366f1; }
+  .category-title { font-size: 16px; font-weight: 600; }
+  .category-desc { font-size: 13px; color: var(--text-muted); margin-left: auto; }
+  .mod-item {
+    padding: 20px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+  .mod-item:last-child { border-bottom: none; }
+  .mod-id {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+  }
+  .mod-location {
+    font-size: 12px;
+    color: var(--text-muted);
+    margin-bottom: 12px;
+    font-family: 'Courier New', monospace;
+  }
+  .mod-block {
+    margin-bottom: 12px;
+    padding: 12px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+  }
+  .mod-before {
+    background: #fef2f2;
+    border-left: 3px solid var(--danger);
+  }
+  .mod-after {
+    background: #f0fdf4;
+    border-left: 3px solid var(--success);
+  }
+  .mod-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 4px;
+  }
+  .mod-before .mod-label { color: var(--danger); }
+  .mod-after .mod-label { color: var(--success); }
+  .mod-reason {
+    font-size: 13px;
+    color: var(--text-muted);
+    padding: 8px 16px;
+    background: var(--code-bg);
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+  .mod-reason strong { color: var(--text); }
+  .footer {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    font-size: 13px;
+    color: var(--text-muted);
+  }
+  .footer strong { color: var(--text); }
+</style>
+</head>
+<body>
+<div class="container">
+  <h1>论文优化修改标注报告</h1>
+  <p class="subtitle">胸部X光多模态辅助诊断中融合策略的对比研究 · 智能医学工程学科毕业论文评审</p>
+
+  <div class="summary-bar">
+    <div class="stat-card"><div class="stat-num">25</div><div class="stat-label">总修改点</div></div>
+    <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">优化类别</div></div>
+    <div class="stat-card"><div class="stat-num">40</div><div class="stat-label">参考文献</div></div>
+    <div class="stat-card"><div class="stat-num">5.4</div><div class="stat-label">文档大小 (MB)</div></div>
+  </div>
+
+  <!-- C类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-c">C</span>
+      <span class="category-title">文献引用错配修复</span>
+      <span class="category-desc">4个修改点 · 最高优先级</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">C1 · 5.7 讨论</div>
+      <div class="mod-location">gen_main.py · 讨论段第三段</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        Rajpurkar等[21]在CheXpert上报告的CheXNet基线Macro AUC为0.881（3类平均），Tiu等[28]在MIMIC-CXR上使用BiomedCLIP原始模型取得的Macro AUC为0.729。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        Rajpurkar等[29]在ChestX-ray14数据集上提出的CheXNet模型肺炎检测AUC达0.881，Zhang等[13]提出的BiomedCLIP在zero-shot评估中亦展现出有竞争力的医学影像分类性能。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>[28] 实际为 Micikevicius 等的 Mixed Precision Training 论文，"Tiu 等"在参考文献列表中不存在，属虚构引用。CheXNet 对应 [29]（Rajpurkar 等，2017），[21] 是 CheXpert 数据集论文（Irvin 等，2019）。BiomedCLIP 对应 [13]（Zhang 等，2023）。修正后引用与文献真实对应。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">C2 · 5.7 讨论</div>
+      <div class="mod-location">gen_main.py · 讨论段第二段</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        ……抑制视觉分支的学习[36]；
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        ……抑制视觉分支的特征学习；
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>[36] 为 Touvron 等的 LLaMA 基础语言模型论文，不涉及多模态梯度干扰论断，引用与论点不匹配。删除该引用标注，同时将"学习"改为"特征学习"以更精确表达。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">C3 · 5.7 讨论</div>
+      <div class="mod-location">gen_main.py · 讨论段第三段</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        体现了该方法在小样本医学影像场景下的实用价值[35]。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        体现了该方法在小样本医学影像场景下的实用价值[17]。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>[35] 为 Brown 等的 GPT-3 论文，与 LoRA 参数高效微调无直接关联。LoRA 方法论原始出处为 [17]（Hu 等，2022），应更正引用编号以准确归源。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">C4 · 3.1 数据集介绍</div>
+      <div class="mod-location">gen_main.py · 3.1 节正文</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        [32] ChestX-ray8 与 [33] PadChest 在正文中无任何引用，属孤立参考文献。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        补充：「与ChestX-ray8[32]、PadChest[33]等大规模胸片数据集相比，IU X-Ray的样本规模虽小，但其同时提供了配对的放射科诊断报告文本，适合多模态融合研究。」
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>消除孤立参考文献问题，同时在数据集选型论证中补充横向对比，增强IU X-Ray选型理由的充分性。</div>
+    </div>
+  </div>
+
+  <!-- D类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-d">D</span>
+      <span class="category-title">数据矛盾统一</span>
+      <span class="category-desc">4个修改点 · 数据严谨性</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">D1 · 3.1 数据集分析</div>
+      <div class="mod-location">gen_main.py · 标签分布描述</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        正常样本占比较大（约52%），而部分异常类别如气胸仅占约1.0%，肺结节约占3.5%。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        正常样本占比较大（约74.9%），而部分异常类别如气胸仅占约0.8%，肺结节约占3.0%。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>表1明确记录正常样本4007例占74.9%，气胸41例占0.8%，肺结节160例占3.0%。原文数据与表格完全矛盾，修正后确保正文与表格数据一致。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">D2 · 摘要/5.1/5.7/7.1</div>
+      <div class="mod-location">gen_main.py · 多处Macro AUC数值</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        Macro AUC 数值在不同位置出现 0.8319 / 0.8323 / 0.8348 三个不一致数值，且未标注数据集来源。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        全局统一：测试集 Macro AUC 一律使用 0.8323，验证集 Macro AUC 一律使用 0.8348，并显式标注"在测试集上"或"在验证集上"。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>0.8323 为测试集最终评估结果（表3），0.8348 为验证集最佳 epoch 结果。原论文混用两个数值且不加区分，导致读者无法判断指标来源。统一后消除了数据矛盾。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">D3 · 2.3 / 4.2</div>
+      <div class="mod-location">gen_main.py · 视觉Token数量描述</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        第2章称"视觉Token数（196）"，第4章称"映射为1个视觉Token"，两处数字表面矛盾。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        第2章改为"视觉编码器内部patch token数（224/16=14，14×14=196）"；第4章改为"映射为1个视觉Token（区别于BiomedCLIP编码器内部的196个patch token，此处为经线性投影压缩后的单一跨模态注入token）"；第3章"共196个视觉Token"改为"共196个patch token"。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>196 是 ViT 内部 patch 切分数（14×14），1 是跨模态注入 token 数，二者非同一概念。显式区分后消除表面矛盾，同时提升技术表述精确度。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">D4 · 2.4 LoRA配置</div>
+      <div class="mod-location">gen_main.py · 可训练参数占比</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        仅占总参数的约3.2%
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        约占语言模型参数量的3.2%（48M/1.5B），若以视觉与语言模型总参数量3.05B为分母则占比约1.57%
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>3.2% 以语言模型参数量（1.5B）为分母，1.57% 以视觉与语言模型总参数量（3.05B）为分母。显式给出两种分母口径，消除表面数值矛盾。</div>
+    </div>
+  </div>
+
+  <!-- E类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-e">E</span>
+      <span class="category-title">章节衔接断裂修复</span>
+      <span class="category-desc">4个修改点 · 结构完整性</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">E1 · 1.3 节末尾</div>
+      <div class="mod-location">gen_main.py · 1.3 研究内容</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        1.3 节缺少论文组织结构概述，读者无法预览全文架构。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        追加：「全文共分为七章：第1章阐述研究背景与意义，第2章梳理相关理论与技术基础，第3章介绍数据集与预处理流程，第4章详述模型架构设计，第5章呈现实验结果与分析，第6章展示系统实现与应用演示，第7章总结研究结论并展望未来工作。」
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>学位论文通常在引言末尾给出全文组织结构概述，帮助读者建立整体认知框架。补充后符合学术写作规范。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">E2 · 第3章开头</div>
+      <div class="mod-location">gen_main.py · 3.1 节起始</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        第3章直接进入数据集介绍，缺少与第2章理论基础的衔接。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        增补过渡导言：「在明确了多模态融合的理论框架与技术基础之后，本章介绍本研究所用数据集及其预处理流程。」
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>章节间缺少过渡导致行文脱节。补充衔接句后，从理论到数据的逻辑链条更加连贯。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">E3 · 5.7 节开头</div>
+      <div class="mod-location">gen_main.py · 5.7 讨论</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        「综合上述实验结果，本节从多个维度对实验发现进行深入分析和讨论。」
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        删除该句，直接以讨论的第一项实质内容开篇。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>该句属自我指涉性元叙述（meta-narration），未传递实质信息。删除后直接进入实质讨论，行文更紧凑有力。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">E4 · 7.1 节开头</div>
+      <div class="mod-location">gen_main.py · 7.1 研究总结</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        7.1 节直接开始陈述研究发现，未回指第1章提出的研究问题。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        增加：「针对第1章提出的融合策略对比、小样本适配、可解释性平衡三个研究问题，本课题通过系统性实验给出了实证回答。」
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>结论章应显式回应引言提出的研究问题，形成首尾呼应的论证闭环。补充后增强了论文的逻辑完整性。</div>
+    </div>
+  </div>
+
+  <!-- B类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-b">B</span>
+      <span class="category-title">生硬分点列举改写为流畅论述</span>
+      <span class="category-desc">5个修改点 · 行文质量</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">B1 · 5.7 讨论</div>
+      <div class="mod-location">gen_main.py · 讨论全节</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        原文以(1)-(6)六个独立分点组织讨论，各点之间缺少逻辑衔接，呈现清单式罗列。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        整合为三段递进式论述：(1)性能现象与指标张力——从AUC与F1的内在张力切入；(2)融合策略机制分析——转向晚期融合优势的因果解释；(3)数据与标签深层制约及横向定位——落脚到标签噪声和与CheXNet/BiomedCLIP的对比。连接词使用"进一步而言""将视角转向""此外""然而""将……置于……审视"替代编号。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>分点列举割裂了论证的连贯性。改写后形成"现象→机制→深层归因→横向定位"的递进论证链，符合学术论文讨论部分的行文规范。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">B2 · 7.1 研究总结</div>
+      <div class="mod-location">gen_main.py · 7.1 节</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        原文以"第一/第二/第三/第四/第五"机械排列研究发现。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        改写为三段主题论述：(1)模型架构与融合策略核心发现；(2)训练策略与消融发现；(3)系统与可解释性工程化成果。以"在……层面"作为段落主题引导词。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>"第一/第二"式排列属口语化行文习惯。按研究问题维度组织段落更符合学术写作的逻辑层次要求。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">B3 · 7.2 研究局限</div>
+      <div class="mod-location">gen_main.py · 7.2 节</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        原文以"首先/其次/再次/最后"组织局限性讨论。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        改写为三段主题论述：(1)数据集规模与质量局限；(2)模型架构与评估局限；(3)可解释性与工程实现局限。以主题句开篇，自然过渡。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>"首先/其次/再次/最后"是典型的生硬结构词。改为主题式段落后，每段聚焦一个局限维度，论证更集中、表达更专业。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">B4 · 7.3 未来工作</div>
+      <div class="mod-location">gen_main.py · 7.3 节</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        原文以"第一优先级/第二优先级/第三优先级"排列未来工作。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        改写为递进论述结构："最为紧迫的是—在补全……的基础上—在性能提升之后—从长远来看"，形成由近及远的时间递进逻辑。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>"第N优先级"表述不适合学术论文。改为递进式论述后，未来工作的推进路径更清晰，且行文更流畅自然。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">B5 · 1.3 研究内容</div>
+      <div class="mod-location">gen_main.py · 1.3 节</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        原文以(1)-(6)分点列举研究内容。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        改写为"数据基础—模型设计—实验评估—系统落地"四层递进论述，每层以自然语句衔接，避免编号割裂。
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>研究内容概述应呈现整体研究脉络而非清单。改写后逻辑递进感更强，读者能快速把握研究全貌。</div>
+    </div>
+  </div>
+
+  <!-- A类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-a">A</span>
+      <span class="category-title">口语化/夸张表述润色</span>
+      <span class="category-desc">8个修改点 · 学术规范性</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A1 · 5.5 阈值优化</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>大幅提升至0.3553</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>由0.1925升至0.3553（相对提升84.5%）</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"大幅"属主观夸张表述，缺乏量化依据。补充基准值和相对增幅后，表述更客观、数据更完整。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A2 · 5.5 阈值优化</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>再次印证了</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>表明</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"再次印证了"口语化色彩较重。替换为"表明"后更简洁、学术。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A3 · 5.5 / 5.7 讨论</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>充分验证了（两处）</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>证实了（两处统一修改）</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"充分验证了"含主观强调意味。学术写作中"证实了"更中性客观。两处统一修改以保持全文一致。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A4 · 3.2 标签分布</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>从表1可以看出……占据绝对多数</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>表1数据显示……占据多数</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"可以看出"属口语化过渡，"绝对多数"含主观夸张。改为"数据显示"和"占据多数"后更客观规范。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A5 · 5.5 阈值优化</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>值得注意的是</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>即便</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"值得注意的是"属元叙述插入语，打断论证流。"即便"直接引出让步条件，行文更紧凑。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A6 · 5.6 / 7.1</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>证明了……有效性（两处）</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>验证了……可行性（两处统一修改）</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"证明了"在学术写作中暗示确定性结论，对于实验研究"验证了"更准确；"有效性"改为"可行性"更贴合小样本场景下LoRA的适用性判断。两处统一以保持一致。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A7 · 3.3 数据增强</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>plus-minus 15度 / plus-minus 20%</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>±15° / ±20%</div>
+      <div class="mod-reason"><strong>修改理由：</strong>英文拼写"plus-minus"非标准学术符号表示法。改为数学符号"±"并使用度数符号"°"后更规范。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">A8 · 1.1 研究背景</div>
+      <div class="mod-block mod-before"><div class="mod-label">修改前</div>呈指数级增长</div>
+      <div class="mod-block mod-after"><div class="mod-label">修改后</div>规模持续快速扩张</div>
+      <div class="mod-reason"><strong>修改理由：</strong>"指数级增长"有特定数学含义，若非严格指数增长则属不准确表述。"规模持续快速扩张"更安全且同样传达快速增长之意。</div>
+    </div>
+  </div>
+
+  <!-- F类 -->
+  <div class="category">
+    <div class="category-header">
+      <span class="category-tag tag-f">F</span>
+      <span class="category-title">专业术语统一</span>
+      <span class="category-desc">2个修改点 · 术语规范性</span>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">F1 · 4.3 模型架构（3处）</div>
+      <div class="mod-location">gen_main.py · 行468, 473</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        Linear(512, 256)加ReLU加Dropout(0.2)<br>
+        Linear(512, 128)加ReLU加Linear(128, 9)
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        Linear(512, 256)+ReLU+Dropout(0.2)<br>
+        Linear(512, 128)+ReLU+Linear(128, 9)
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>神经网络层结构连接应使用"+"符号表示串联关系，"加"属口语化表达。统一为"+"后符合技术文档规范。</div>
+    </div>
+
+    <div class="mod-item">
+      <div class="mod-id">F2 · 英文术语首次出现补充中文译名</div>
+      <div class="mod-location">gen_main.py · 1.3, 4.3, 4.4</div>
+      <div class="mod-block mod-before">
+        <div class="mod-label">修改前</div>
+        Patch、Token、logits、Sigmoid 等英文术语首次出现时未附中文译名。
+      </div>
+      <div class="mod-block mod-after">
+        <div class="mod-label">修改后</div>
+        Patch → Patch（图像块）<br>
+        Token → Token（词元）<br>
+        logits → logits（对数几率）<br>
+        Sigmoid → Sigmoid（逻辑斯蒂）
+      </div>
+      <div class="mod-reason"><strong>修改理由：</strong>中文学位论文规范要求英文缩写或专业术语在首次出现时附中文译名，便于非专业背景读者理解。补充后符合国标 GB/T 7713 学术出版规范。</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    <p><strong>优化总览：</strong>本次优化共完成 25 个修改点，覆盖 6 个类别。其中文献引用错配修复 4 项（C类）、数据矛盾统一 4 项（D类）、章节衔接修复 4 项（E类）、分点列举改写 5 项（B类）、口语化表述润色 8 项（A类）、专业术语统一 2 项（F类）。所有修改已同步至 gen_main.py 并重新生成 docx 文档，最终文档大小 5.4 MB，包含 26 幅图、14 张表、40 篇参考文献。</p>
+    <br>
+    <p><strong>验证状态：</strong>全文搜索确认无残留的"加ReLU""充分验证了""证明了……有效性""呈指数级"等不规范表述；Macro AUC 数值已全局统一并标注数据集来源；参考文献 [N] 编号与正文引用完全匹配，无孤立引用。</p>
+  </div>
+</div>
+</body>
+</html>

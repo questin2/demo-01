@@ -1,0 +1,97 @@
+{
+  "generated_at": "2026-07-23T17:24:59.208967",
+  "dataset": "IU X-Ray (Open-I)",
+  "total_samples": {
+    "train": 5349,
+    "val": 1070,
+    "test": 1018
+  },
+  "model_config": {
+    "vision_encoder": "BiomedCLIP-ViT-B/16 (frozen)",
+    "text_backbone": "Qwen2.5-1.5B-Instruct (LoRA r=8)",
+    "num_labels": 9,
+    "image_size": "224x224"
+  },
+  "experiments": [
+    {
+      "exp_id": "Exp-1",
+      "name": "Baseline (BCE)",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.7926,
+      "macro_f1": 0.1925
+    },
+    {
+      "exp_id": "Exp-2",
+      "name": "pos_weight BCE + Threshold Opt.",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.8145,
+      "macro_f1": 0.3553
+    },
+    {
+      "exp_id": "Exp-3",
+      "name": "Final Best (Focal+AUC)",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.8319,
+      "macro_f1": 0.1503
+    },
+    {
+      "exp_id": "Exp-4",
+      "name": "ASL Loss",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.4519,
+      "macro_f1": 0.2042
+    },
+    {
+      "exp_id": "Exp-5",
+      "name": "Focal Loss",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.827,
+      "macro_f1": 0.1293
+    },
+    {
+      "exp_id": "Exp-6",
+      "name": "WeightedSampler + Strong Aug",
+      "type": "core",
+      "ablation_type": null,
+      "macro_auc": 0.7736,
+      "macro_f1": 0.2903
+    },
+    {
+      "exp_id": "Exp-A1",
+      "name": "Data Ratio 10%",
+      "type": "ablation",
+      "ablation_type": "10%",
+      "macro_auc": 0.7309,
+      "macro_f1": 0.0879
+    },
+    {
+      "exp_id": "Exp-A2",
+      "name": "Data Ratio 25%",
+      "type": "ablation",
+      "ablation_type": "25%",
+      "macro_auc": 0.7684,
+      "macro_f1": 0.0952
+    },
+    {
+      "exp_id": "Exp-A3",
+      "name": "Data Ratio 50%",
+      "type": "ablation",
+      "ablation_type": "50%",
+      "macro_auc": 0.8012,
+      "macro_f1": 0.0937
+    },
+    {
+      "exp_id": "Exp-A4",
+      "name": "Data Ratio 100%",
+      "type": "ablation",
+      "ablation_type": "100%",
+      "macro_auc": 0.8348,
+      "macro_f1": 0.1522
+    }
+  ]
+}

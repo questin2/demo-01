@@ -38,8 +38,11 @@ target/
 # API keys and secrets
 config/llm_config.json
 
-# Model outputs and training results
-outputs/
+# Model weights (large binaries, not in this repo)
+*.pt
+*.pth
+*.ckpt
+outputs/**/*.pt
 
 # Dataset images (large binary data)
 数据集/

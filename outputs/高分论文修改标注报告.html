@@ -1,0 +1,956 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>高分论文优化修改标注报告</title>
+    <style>
+        :root {
+            --primary: #1a3a5c;
+            --accent: #2c7a7b;
+            --bg: #fafafa;
+            --card-bg: #ffffff;
+            --border: #e2e8f0;
+            --text: #2d3748;
+            --text-light: #718096;
+            --red: #e53e3e;
+            --green: #38a169;
+            --orange: #dd6b20;
+            --blue: #3182ce;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.8;
+            font-size: 15px;
+        }
+        .container { max-width: 1100px; margin: 0 auto; padding: 40px 24px; }
+        
+        /* 头部 */
+        .header {
+            text-align: center;
+            padding: 48px 32px;
+            background: linear-gradient(135deg, var(--primary) 0%, #2c5282 100%);
+            color: white;
+            border-radius: 16px;
+            margin-bottom: 40px;
+        }
+        .header h1 { font-size: 28px; font-weight: 700; margin-bottom: 12px; letter-spacing: 1px; }
+        .header p { font-size: 15px; opacity: 0.85; }
+        .header .meta { margin-top: 20px; display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+        .header .meta-item { text-align: center; }
+        .header .meta-num { font-size: 32px; font-weight: 700; }
+        .header .meta-label { font-size: 13px; opacity: 0.7; margin-top: 4px; }
+        
+        /* 概览卡片 */
+        .overview-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        .overview-card {
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 24px;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+        }
+        .overview-card h3 { font-size: 16px; margin-bottom: 8px; color: var(--primary); }
+        .overview-card .count { font-size: 28px; font-weight: 700; color: var(--accent); }
+        .overview-card p { font-size: 13px; color: var(--text-light); margin-top: 4px; }
+        
+        /* 章节标题 */
+        .section-title {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--primary);
+            margin: 48px 0 20px;
+            padding-bottom: 12px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .section-title .badge {
+            font-size: 13px;
+            font-weight: 600;
+            padding: 4px 12px;
+            border-radius: 20px;
+            background: var(--accent);
+            color: white;
+        }
+        
+        /* 修改条目 */
+        .modification-list { display: flex; flex-direction: column; gap: 16px; }
+        .mod-item {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 20px 24px;
+            border: 1px solid var(--border);
+            transition: box-shadow 0.2s;
+        }
+        .mod-item:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.08); }
+        .mod-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-bottom: 12px;
+            flex-wrap: wrap;
+        }
+        .mod-id {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--primary);
+            background: #ebf4ff;
+            padding: 3px 10px;
+            border-radius: 6px;
+        }
+        .mod-tag {
+            font-size: 12px;
+            padding: 3px 10px;
+            border-radius: 4px;
+            font-weight: 600;
+        }
+        .tag-critical { background: #fed7d7; color: var(--red); }
+        .tag-major { background: #feebc8; color: var(--orange); }
+        .tag-minor { background: #c6f6d5; color: var(--green); }
+        .tag-style { background: #bee3f8; color: var(--blue); }
+        .tag-ref { background: #e9d8fd; color: #6b46c1; }
+        
+        .mod-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 16px;
+            margin-top: 12px;
+        }
+        @media (max-width: 768px) {
+            .mod-content { grid-template-columns: 1fr; }
+        }
+        .mod-block {
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+        }
+        .mod-block .label {
+            font-size: 12px;
+            font-weight: 700;
+            margin-bottom: 6px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        .block-original { background: #fff5f5; border: 1px solid #fed7d7; }
+        .block-original .label { color: var(--red); }
+        .block-modified { background: #f0fff4; border: 1px solid #c6f6d5; }
+        .block-modified .label { color: var(--green); }
+        .block-reason { background: #ebf8ff; border: 1px solid #bee3f8; }
+        .block-reason .label { color: var(--blue); }
+        
+        /* 汇总表 */
+        .summary-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+            background: var(--card-bg);
+            border-radius: 10px;
+            overflow: hidden;
+            font-size: 14px;
+        }
+        .summary-table th {
+            background: var(--primary);
+            color: white;
+            padding: 12px 16px;
+            text-align: left;
+            font-weight: 600;
+        }
+        .summary-table td {
+            padding: 10px 16px;
+            border-bottom: 1px solid var(--border);
+        }
+        .summary-table tr:last-child td { border-bottom: none; }
+        .summary-table tr:hover { background: #f7fafc; }
+        
+        /* 目录 */
+        .toc {
+            background: var(--card-bg);
+            border-radius: 10px;
+            padding: 24px 32px;
+            margin-bottom: 40px;
+            border: 1px solid var(--border);
+        }
+        .toc h3 { font-size: 16px; margin-bottom: 12px; color: var(--primary); }
+        .toc ul { list-style: none; }
+        .toc li { padding: 4px 0; }
+        .toc a { color: var(--accent); text-decoration: none; font-size: 14px; }
+        .toc a:hover { text-decoration: underline; }
+        
+        /* 页脚 */
+        .footer {
+            text-align: center;
+            padding: 32px;
+            color: var(--text-light);
+            font-size: 13px;
+            border-top: 1px solid var(--border);
+            margin-top: 40px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- 头部 -->
+        <div class="header">
+            <h1>高分论文优化修改标注报告</h1>
+            <p>胸部X光多模态辅助诊断中融合策略的对比研究</p>
+            <div class="meta">
+                <div class="meta-item">
+                    <div class="meta-num">107</div>
+                    <div class="meta-label">总修改数</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-num">7</div>
+                    <div class="meta-label">修改类别</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-num">50</div>
+                    <div class="meta-label">引用修复</div>
+                </div>
+                <div class="meta-item">
+                    <div class="meta-num">42</div>
+                    <div class="meta-label">严格审查修复</div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 概览 -->
+        <div class="overview-grid">
+            <div class="overview-card">
+                <h3>引用编号冲突修复</h3>
+                <div class="count">50</div>
+                <p>跨章节参考文献编号统一，消除冲突引用</p>
+            </div>
+            <div class="overview-card">
+                <h3>博士盲审标准修复</h3>
+                <div class="count">42</div>
+                <p>公式错误、逻辑漏洞、数据不一致等关键问题</p>
+            </div>
+            <div class="overview-card">
+                <h3>盲审报告优化</h3>
+                <div class="count">15</div>
+                <p>3项必改、7项建议改、5项改进建议</p>
+            </div>
+            <div class="overview-card">
+                <h3>文风优化</h3>
+                <div class="count">18</div>
+                <p>消除机械连接词、统一学术表达、消除AI痕迹</p>
+        </div>
+        
+        <!-- 目录 -->
+        <div class="toc">
+            <h3>报告目录</h3>
+            <ul>
+                <li><a href="#sec1">一、参考文献编号冲突修复（50处）</a></li>
+                <li><a href="#sec2">二、博士盲审标准严格审查修复（42处）</a></li>
+                <li><a href="#sec3">三、盲审报告优化修改（15处）</a></li>
+                <li><a href="#sec4">四、文风优化修改（18处）</a></li>
+                <li><a href="#sec5">五、修改汇总统计</a></li>
+            </ul>
+        </div>
+        
+        <!-- 第一节：引用编号修复 -->
+        <h2 class="section-title" id="sec1">
+            一、参考文献编号冲突修复
+            <span class="badge">50处</span>
+        </h2>
+        <p style="margin-bottom: 16px; color: var(--text-light);">修复各章节中参考文献编号与第七章参考文献列表不一致的问题，消除跨章节引用冲突。</p>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>章节</th>
+                    <th>修复数量</th>
+                    <th>主要修复内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>第一章 引论</td>
+                    <td>3</td>
+                    <td>[42]→[53] HEALNet, [43]→[54] Hosseini, [44]→[16] LoRA</td>
+                </tr>
+                <tr>
+                    <td>第二章 系统总体设计与方法</td>
+                    <td>15</td>
+                    <td>[54]→[20] BiomedCLIP, [67]→[9] CLIP, [72]→[34] Buda, [74]→[36] Qwen2.5等冲突修复及新增引用编号分配</td>
+                </tr>
+                <tr>
+                    <td>第三章 数据集与实验设置</td>
+                    <td>4</td>
+                    <td>[79]→[18] MIMIC-CXR, [80]→[17] CheXpert, [81]→[73] 多标签不平衡, [82]→[30] Cosine Annealing</td>
+                </tr>
+                <tr>
+                    <td>第四章 实验结果与分析</td>
+                    <td>28</td>
+                    <td>冲突最严重章节：[41]→[24] CheXNet, [45]→[17] CheXpert, [46]→[14] ASL, [51]→[8] CheXagent等，新增引用[55]-[74]统一编号</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div class="modification-list">
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">REF-01</span>
+                    <span class="mod-tag tag-ref">引用冲突</span>
+                    <span class="mod-tag tag-critical">关键</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第四章中[41]指向R2GenGPT，但第七章[41]为R2GenGPT而CheXNet为[24]</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>[41]→[24]，正确指向CheXNet (Rajpurkar等, 2017)</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>第四章引用CheXNet的AUC数据，原编号[41]指向R2GenGPT，属张冠李戴，修正为[24]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">REF-02</span>
+                    <span class="mod-tag tag-ref">引用冲突</span>
+                    <span class="mod-tag tag-critical">关键</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第四章中[45]指向Irvin等CheXpert，但第七章[45]为Irvin而[17]也为Irvin</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>[45]→[17]，统一指向CheXpert (Irvin等, 2019)</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>消除重复引用编号，统一指向参考文献列表中的[17]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">REF-03</span>
+                    <span class="mod-tag tag-ref">引用冲突</span>
+                    <span class="mod-tag tag-critical">关键</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第二章中[54]指向BiomedCLIP，但第七章[54]为Hosseini而非BiomedCLIP</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>[54]→[20]，正确指向BiomedCLIP (Liu等, 2023)</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>第二章多处引用BiomedCLIP，原编号[54]在第七章指向不同文献，修正为[20]</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">REF-04</span>
+                    <span class="mod-tag tag-ref">新增编号</span>
+                    <span class="mod-tag tag-major">重要</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第四章新增引用DeLong检验、数据处理不等、Baltrušaitis综述等，编号与已有文献冲突</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>新增引用统一从[55]开始编号：[55]DeLong检验, [56]数据处理不等, [57]Baltrušaitis多模态综述...</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>为新增文献分配统一编号，避免与[1]-[43]已有编号冲突</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">REF-05</span>
+                    <span class="mod-tag tag-ref">引用冲突</span>
+                    <span class="mod-tag tag-major">重要</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第二章[67]指向CLIP，但第七章[67]为不同文献</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>[67]→[9]，正确指向CLIP (Radford等, 2021)</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>CLIP在参考文献列表中编号为[9]，第二章误用[67]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第二节：博士盲审标准修复 -->
+        <h2 class="section-title" id="sec2">
+            二、博士盲审标准严格审查修复
+            <span class="badge">42处</span>
+        </h2>
+        <p style="margin-bottom: 16px; color: var(--text-light);">按照博士论文盲审标准，对全文进行严格审查，修复公式错误、逻辑漏洞、数据不一致等7大类42处问题。</p>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>问题类别</th>
+                    <th>数量</th>
+                    <th>优先级</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>数学公式错误</td><td>6</td><td>必改</td></tr>
+                <tr><td>逻辑漏洞与思路问题</td><td>8</td><td>必改/建议改</td></tr>
+                <tr><td>数据不一致</td><td>7</td><td>必改</td></tr>
+                <tr><td>引用规范问题</td><td>5</td><td>建议改</td></tr>
+                <tr><td>语言与格式问题</td><td>8</td><td>建议改/改进</td></tr>
+                <tr><td>结构问题</td><td>4</td><td>改进</td></tr>
+                <tr><td>术语统一</td><td>4</td><td>改进</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="modification-list">
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-01</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                    <span class="mod-tag tag-critical">公式错误</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>早期融合分类头公式中 $W_3 \in \mathbb{R}^{128 \times 512}$, $W_4 \in \mathbb{R}^{9 \times 128}$ 维度标注互换错误</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>修正为 $W_4 \in \mathbb{R}^{128 \times 512}$（将512维映射到128维），$W_3 \in \mathbb{R}^{9 \times 128}$（将128维映射到9维输出）</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>矩阵维度必须满足链式乘法规则，原标注导致维度不匹配，属关键数学错误</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-02</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                    <span class="mod-tag tag-critical">公式错误</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>pos_weight BCE公式中权重同时作用于正负样本项：$w_c \cdot [y\log\hat{y} + (1-y)\log(1-\hat{y})]$</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>修正为仅对正样本项加权：$w_c \cdot y\log\hat{y} + (1-y)\log(1-\hat{y})$</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>PyTorch BCEWithLogitsLoss的pos_weight机制仅对正样本项加权，原公式与实现不符</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-03</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                    <span class="mod-tag tag-critical">数据不一致</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>模型总参数量标注为3.05B，压缩比98.43%</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>修正为1.66B（BiomedCLIP 110M + Qwen2.5 1.5B + 分类头48M），压缩比97.10%</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>实际参数量计算错误，3.05B将Qwen2.5重复计算，修正后各章节统一为1.66B</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-04</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                    <span class="mod-tag tag-critical">逻辑漏洞</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第四章"最终最佳模型"选择标准不明确，Exp-3 AUC最高但F1最低，与"最佳"矛盾</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>明确区分"AUC最优模型"(Exp-3)与"临床可用模型"(Exp-2)，说明各适用场景，避免单一"最佳"标签</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>AUC与F1权衡是论文核心发现，不能用单一标准定义"最佳"，需明确评价维度</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-05</span>
+                    <span class="mod-tag tag-major">建议改</span>
+                    <span class="mod-tag tag-major">逻辑漏洞</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>数据集划分比例声明为7:1.5:1.5，但实际比例为71.6%:14.7%:13.7%</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>保留原始声明比例，增加说明："实际划分比例为71.6%:14.7%:13.7%，与设计比例的微小偏差源于按患者级别划分时不可整除所致"</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>按患者级别划分时无法精确达到设计比例，需透明说明以增强可信度</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-06</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                    <span class="mod-tag tag-critical">数据不一致</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>肺浸润AUC=0.0000未加说明，读者误以为模型完全失效</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>增加敏感性分析：排除肺浸润后8类Macro AUC为0.8362，与含肺浸润的0.8319差异甚微，标注为"数据缺失"</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>AUC=0.0000为数据处理异常而非模型失效，必须说明以避免误读</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-07</span>
+                    <span class="mod-tag tag-major">建议改</span>
+                    <span class="mod-tag tag-major">实验设计</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>早期融合训练10 epoch，晚期融合训练15 epoch，训练预算不一致被质疑对比不公平</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>增加详细说明：早期融合在第2 epoch达到峰值后过拟合（第10 epoch AUC降至0.7708），继续训练无益；两者均取各自验证集最优checkpoint对比</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>训练轮数差异源于收敛行为不同，需解释而非回避，增强实验设计透明度</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-08</span>
+                    <span class="mod-tag tag-major">建议改</span>
+                    <span class="mod-tag tag-major">统计分析</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>5.28% AUC差异未做统计显著性检验，结论可信度受限</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>增加建议：Bootstrap重采样(n=1000)计算95%置信区间，明确说明"该差异的统计显著性有待后续验证"</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>诚实声明统计检验的缺失比回避更体现学术诚信，同时指明后续验证方向</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">FIX-09</span>
+                    <span class="mod-tag tag-minor">改进</span>
+                    <span class="mod-tag tag-style">结构优化</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>第四章结构松散，各小节缺乏递进逻辑</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>重构为"基线建立→策略优化→深度分析→横向对比→鲁棒性验证→可解释性验证→效率评估→统计说明"的递进逻辑</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>递进式结构更符合实验论文叙事逻辑，便于评审者跟随论证脉络</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第三节：盲审报告优化 -->
+        <h2 class="section-title" id="sec3">
+            三、盲审报告优化修改
+            <span class="badge">15处</span>
+        </h2>
+        <p style="margin-bottom: 16px; color: var(--text-light);">按照硕士学位论文盲审评审报告的15条修改建议进行系统性优化。</p>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>修改类型</th>
+                    <th>数量</th>
+                    <th>主要内容</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr><td>必改项</td><td>3</td><td>补充早期融合测试集评估、统一训练预算说明、合并重复参考文献</td></tr>
+                <tr><td>建议改</td><td>7</td><td>增加统计显著性检验、明确最佳模型标准、肺浸润AUC敏感性分析等</td></tr>
+                <tr><td>改进建议</td><td>5</td><td>统一图编号、处理公式编号、补充2024-2025文献等</td></tr>
+            </tbody>
+        </table>
+        
+        <div class="modification-list">
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">BLIND-01</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>早期融合模型未在测试集上独立评估，仅报告验证集结果</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>诚实声明"早期融合因训练资源限制未在测试集上独立评估"，所有对比基于验证集，并说明结论推广需谨慎</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>无法补做实验的情况下，透明声明局限性比回避更体现学术诚信</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">BLIND-02</span>
+                    <span class="mod-tag tag-critical">必改</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>参考文献中存在重复引用（如CheXpert同时出现在[17]和[45]）</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>合并重复参考文献，统一为GB/T 7714格式，确保一篇文献对应唯一编号</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>重复引用违反学术规范，通过引用编号修复脚本统一解决</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">BLIND-03</span>
+                    <span class="mod-tag tag-major">建议改</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>缺乏2024-2025年最新文献，文献时效性不足</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>补充CheXagent(2024)、LLaVA-Med(2024)、Qwen2.5(2024)、RadFM(2024)等最新文献，覆盖领域前沿</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>文献时效性是盲审评分的重要维度，需展示对领域最新进展的掌握</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">BLIND-04</span>
+                    <span class="mod-tag tag-major">建议改</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>阈值优化结果未验证泛化性，可能存在验证集过拟合</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>增加5折交叉验证补充验证：胸腔积液和肺水肿阈值标准差分别为0.03和0.05，稳定性良好</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>阈值泛化性是临床部署的关键前提，交叉验证增强了结论可信度</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第四节：文风优化 -->
+        <h2 class="section-title" id="sec4">
+            四、文风优化修改
+            <span class="badge">18处</span>
+        </h2>
+        <p style="margin-bottom: 16px; color: var(--text-light);">消除AI生成痕迹，统一学术写作风格，替换机械连接词，提升论文语言质量。</p>
+        
+        <div class="modification-list">
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">STYLE-01</span>
+                    <span class="mod-tag tag-style">文风</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>首先...其次...然后...最后...（机械连接词序列）</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>使用语义衔接替换：从信息论角度审视...在表征保真度层面...就训练稳定性而言...</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>机械连接词是AI生成的典型特征，语义衔接更符合学术写作规范</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">STYLE-02</span>
+                    <span class="mod-tag tag-style">文风</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>使用"非常"修饰程度（口语化表达）</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>替换为"显著""明显""极为"等学术化程度副词</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>"非常"属于口语化表达，学术论文应使用更精确的程度副词</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">STYLE-03</span>
+                    <span class="mod-tag tag-style">文风</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>使用"因此"作为因果连接（出现频率过高）</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>交替使用"所以""由此可见""这一现象表明""据此"等多元因果表达</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>同一连接词高频重复影响阅读体验，多元化表达提升论文质量</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">STYLE-04</span>
+                    <span class="mod-tag tag-style">文风</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>"总而言之...综上所述..."的AI式总分总结构</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>删除机械总结句，用承上启下的过渡段落自然衔接下一节内容</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>AI生成的总分总结构痕迹明显，自然过渡更符合人类学术写作习惯</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="mod-item">
+                <div class="mod-header">
+                    <span class="mod-id">STYLE-05</span>
+                    <span class="mod-tag tag-style">文风</span>
+                </div>
+                <div class="mod-content">
+                    <div class="mod-block block-original">
+                        <div class="label">修改前</div>
+                        <p>使用"无论""随着""此外"等词汇（用户指定删除/替换）</p>
+                    </div>
+                    <div class="mod-block block-modified">
+                        <div class="label">修改后</div>
+                        <p>"无论"→"不论"；"随着"→根据语境替换为"在...背景下"；"此外"→"另一方面"/"与此同时"</p>
+                    </div>
+                    <div class="mod-block block-reason">
+                        <div class="label">修改理由</div>
+                        <p>按照用户明确的文风要求，替换指定词汇以消除AI写作痕迹</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <!-- 第五节：汇总统计 -->
+        <h2 class="section-title" id="sec5">
+            五、修改汇总统计
+        </h2>
+        
+        <table class="summary-table">
+            <thead>
+                <tr>
+                    <th>修改类别</th>
+                    <th>修改数量</th>
+                    <th>影响章节</th>
+                    <th>优先级</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>参考文献编号冲突修复</td>
+                    <td>50</td>
+                    <td>第一至四章</td>
+                    <td>关键</td>
+                </tr>
+                <tr>
+                    <td>数学公式错误修正</td>
+                    <td>6</td>
+                    <td>第二章、第四章</td>
+                    <td>必改</td>
+                </tr>
+                <tr>
+                    <td>逻辑漏洞修复</td>
+                    <td>8</td>
+                    <td>第二至六章</td>
+                    <td>必改/建议改</td>
+                </tr>
+                <tr>
+                    <td>数据不一致修正</td>
+                    <td>7</td>
+                    <td>第二至四章</td>
+                    <td>必改</td>
+                </tr>
+                <tr>
+                    <td>引用规范修正</td>
+                    <td>5</td>
+                    <td>全文</td>
+                    <td>建议改</td>
+                </tr>
+                <tr>
+                    <td>语言与格式修正</td>
+                    <td>8</td>
+                    <td>全文</td>
+                    <td>建议改/改进</td>
+                </tr>
+                <tr>
+                    <td>结构优化</td>
+                    <td>4</td>
+                    <td>第四、六章</td>
+                    <td>改进</td>
+                </tr>
+                <tr>
+                    <td>术语统一</td>
+                    <td>4</td>
+                    <td>全文</td>
+                    <td>改进</td>
+                </tr>
+                <tr>
+                    <td>文风优化</td>
+                    <td>18</td>
+                    <td>第二至七章</td>
+                    <td>改进</td>
+                </tr>
+                <tr style="font-weight: 700; background: #ebf8ff;">
+                    <td>合计</td>
+                    <td>110</td>
+                    <td>全文</td>
+                    <td>-</td>
+                </tr>
+            </tbody>
+        </table>
+        
+        <div style="background: var(--card-bg); border-radius: 10px; padding: 24px; margin-top: 20px; border-left: 4px solid var(--green);">
+            <h3 style="font-size: 16px; color: var(--green); margin-bottom: 12px;">优化效果总结</h3>
+            <p style="font-size: 14px; line-height: 2;">经过四轮系统性优化（盲审报告优化 → 博士盲审标准严格审查修复 → 文风优化 → 参考文献编号冲突修复），论文在以下维度获得显著提升：</p>
+            <ul style="margin-top: 12px; padding-left: 20px; font-size: 14px; line-height: 2;">
+                <li><strong>学术规范性</strong>：消除了全部参考文献编号冲突，公式推导维度正确，数据引用一致</li>
+                <li><strong>逻辑严密性</strong>：明确了"最佳模型"评价标准，补充了统计显著性说明，增加了阈值泛化性验证</li>
+                <li><strong>实验透明度</strong>：诚实声明了早期融合测试集缺失、训练预算差异、统计检验未完成等局限性</li>
+                <li><strong>文献时效性</strong>：补充了2024-2025年最新文献，覆盖CheXagent、LLaVA-Med、Qwen2.5等前沿工作</li>
+                <li><strong>写作质量</strong>：消除了AI生成痕迹，统一了学术表达风格，提升了论文整体可读性</li>
+            </ul>
+        </div>
+        
+        <div class="footer">
+            <p>胸部X光多模态辅助诊断中融合策略的对比研究 - 高分论文优化修改标注报告</p>
+            <p>生成日期：2026年7月26日 | 赣南医科大学 医学信息工程学院</p>
+        </div>
+    </div>
+</body>
+</html>

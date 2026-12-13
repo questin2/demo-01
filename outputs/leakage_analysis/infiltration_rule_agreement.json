@@ -1,0 +1,31 @@
+{
+  "note": "infiltration 标签由 report_text 关键词规则生成(add_infiltration.py)",
+  "keywords": [
+    "infiltrate",
+    "infiltration",
+    "ground-glass opacity"
+  ],
+  "agreement": {
+    "train": {
+      "n": 5349,
+      "positives": 588,
+      "rule_positives": 588,
+      "agreement": 1.0,
+      "auc_of_rule": 1.0
+    },
+    "val": {
+      "n": 1099,
+      "positives": 111,
+      "rule_positives": 111,
+      "agreement": 1.0,
+      "auc_of_rule": 1.0
+    },
+    "test": {
+      "n": 1018,
+      "positives": 102,
+      "rule_positives": 102,
+      "agreement": 1.0,
+      "auc_of_rule": 1.0
+    }
+  }
+}

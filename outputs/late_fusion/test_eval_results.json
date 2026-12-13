@@ -1,0 +1,80 @@
+{
+  "fusion_type": "late",
+  "model_path": "outputs/late_fusion/best_model.pt",
+  "num_samples": 1018,
+  "metrics": {
+    "per_class": {
+      "cardiomegaly": {
+        "AUC": 0.8414,
+        "F1": 0.3855,
+        "Accuracy": 0.8998,
+        "Precision": 0.3765,
+        "Recall": 0.3951
+      },
+      "effusion": {
+        "AUC": 0.8624,
+        "F1": 0.2174,
+        "Accuracy": 0.9646,
+        "Precision": 0.8333,
+        "Recall": 0.125
+      },
+      "pneumonia": {
+        "AUC": 0.745,
+        "F1": 0.0789,
+        "Accuracy": 0.8625,
+        "Precision": 0.6667,
+        "Recall": 0.042
+      },
+      "pneumothorax": {
+        "AUC": 0.9011,
+        "F1": 0.0,
+        "Accuracy": 0.9921,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "nodule": {
+        "AUC": 0.5743,
+        "F1": 0.0,
+        "Accuracy": 0.9666,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "edema": {
+        "AUC": 0.8436,
+        "F1": 0.0,
+        "Accuracy": 0.9912,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "atelectasis": {
+        "AUC": 0.7783,
+        "F1": 0.0,
+        "Accuracy": 0.9224,
+        "Precision": 0.0,
+        "Recall": 0.0
+      },
+      "no_finding": {
+        "AUC": 0.795,
+        "F1": 0.8586,
+        "Accuracy": 0.7839,
+        "Precision": 0.8087,
+        "Recall": 0.9151
+      }
+    },
+    "macro_avg": {
+      "AUC": 0.7926,
+      "F1": 0.1925,
+      "Accuracy": 0.9229,
+      "Precision": 0.3357,
+      "Recall": 0.1847
+    },
+    "micro_avg": {
+      "F1": 0.6937,
+      "Accuracy": 0.9229,
+      "Precision": 0.7678,
+      "Recall": 0.6326
+    }
+  },
+  "latency_ms_per_sample": 120.82,
+  "gpu_memory_mb": 3768.53
+}

@@ -1,0 +1,54 @@
+{
+  "note": "从 logs/late_fusion_v4.log 解析还原。该次运行计划 6 轮：第 5 轮训练完成（平均Loss 0.0001）但验证评估阶段因 num_workers=8 的 DataLoader 死锁被人工终止，故第 5 轮无验证指标；第 6 轮未开始。best_model_auc.pt 保存于第 3 轮（验证 Macro AUC 0.9957）。",
+  "config": {
+    "fusion_type": "late",
+    "text_pool": "last",
+    "loss_fn": "focal_auc",
+    "epochs_planned": 6,
+    "epochs_trained": 5,
+    "epochs_with_val": 4,
+    "lr": 0.0002,
+    "batch_size": 4,
+    "grad_accum_steps": 4,
+    "lora_rank": 8,
+    "early_stop_patience": 2,
+    "num_workers": 8
+  },
+  "history": [
+    {
+      "epoch": 1,
+      "train_loss": 0.0356,
+      "epoch_seconds": 1040,
+      "val_macro_auc": 0.9866,
+      "val_macro_f1": 0.6548
+    },
+    {
+      "epoch": 2,
+      "train_loss": 0.0031,
+      "epoch_seconds": 900,
+      "val_macro_auc": 0.9918,
+      "val_macro_f1": 0.7051
+    },
+    {
+      "epoch": 3,
+      "train_loss": 0.0007,
+      "epoch_seconds": 1063,
+      "val_macro_auc": 0.9957,
+      "val_macro_f1": 0.7255
+    },
+    {
+      "epoch": 4,
+      "train_loss": 0.0003,
+      "epoch_seconds": 1064,
+      "val_macro_auc": 0.9953,
+      "val_macro_f1": 0.7903
+    },
+    {
+      "epoch": 5,
+      "train_loss": 0.0001,
+      "epoch_seconds": 1142,
+      "val_macro_auc": null,
+      "val_macro_f1": null
+    }
+  ]
+}
